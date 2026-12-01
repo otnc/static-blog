@@ -16,8 +16,7 @@ const TARGET_HEIGHT = 630;
 const CACHE_VERSION = "4";
 const CACHE_DIR = path.resolve(".cache/og");
 
-// public/thumbnail.png is this background with the logo baked in. Article OG images darken the background,
-// so they start from the logo-free version and draw the logo on top at the same size and position.
+// public/thumbnail.png is this background with the logo baked in. Article OG images darken the background, so they start from the logo-free version and draw the logo on top at the same size and position.
 const DEFAULT_BACKGROUND_PATH = path.resolve("src/assets/og-background.png");
 const LOGO_PATH = path.resolve("public/logo.png");
 const LOGO_WIDTH = 200;
@@ -211,8 +210,7 @@ export const GET: APIRoute = async ({ props }) => {
                 },
               ]
             : []),
-          // Article title. Satori paints positioned boxes above in-flow ones (as CSS does),
-          // so the text boxes are positioned too, or the absolute background would cover them.
+          // Article title. Satori paints positioned boxes above in-flow ones (as CSS does), so the text boxes are positioned too, or the absolute background would cover them.
           {
             type: "div",
             props: {

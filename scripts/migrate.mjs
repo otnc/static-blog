@@ -43,17 +43,14 @@ function convertCustomSyntax(content) {
 async function migrate() {
   console.log("🚀 Starting migration...");
 
-  // Read metadata
   const metadata = await fs.readJson(METADATA_PATH);
   console.log(
     `📄 Found ${Object.keys(metadata).length} articles in metadata.json`,
   );
 
-  // Ensure output dirs
   await fs.ensureDir(OUTPUT_CONTENT_DIR);
   await fs.ensureDir(OUTPUT_PUBLIC_FILES);
 
-  // Track migrated count
   let migratedCount = 0;
   let skippedCount = 0;
 
@@ -67,7 +64,6 @@ async function migrate() {
       continue;
     }
 
-    // Read MD file
     const mdPath = path.join(PAGES_DIR, `${id}.md`);
     if (!(await fs.exists(mdPath))) {
       console.log(`  ⚠️  MD file not found for "${id}", skipping`);
@@ -102,7 +98,6 @@ async function migrate() {
     // Convert custom markdown syntax
     content = convertCustomSyntax(content);
 
-    // Build frontmatter
     const frontmatter = {
       title: meta.title || extractedTitle,
       description: "",

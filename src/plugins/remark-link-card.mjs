@@ -13,10 +13,8 @@ import { load as cheerioLoad } from "cheerio";
 // ビルド時メモリキャッシュ (同一ビルド内での重複フェッチ防止)
 const ogpCache = new Map();
 
-// ---- OGP のローカル専用永続ディスクキャッシュ ----
-// 目的: ローカルの dev / build で外部 OGP の再取得 (1件5秒タイムアウト) を避けて高速化する。
-// 重要: CI ではバイパスし常にライブ取得するため、デプロイ成果物の挙動は一切変わらない。
-//       失敗(null)はキャッシュしない (次回再取得)。`OGP_CACHE=0` で一時無効化可能。
+// ローカルの dev / build だけで使う OGP のディスクキャッシュ。外部 OGP の再取得 (1件ごとに5秒でタイムアウト) を省いて速くする。
+// CI では使わずに毎回取得するので、デプロイされるサイトは変わらない。取得に失敗した結果 (null) は保存せず、次回に取り直す。`OGP_CACHE=0` で無効にできる。
 const DISK_CACHE_ENABLED = !process.env.CI && process.env.OGP_CACHE !== "0";
 const DISK_CACHE_PATH = path.resolve(process.cwd(), ".cache/ogp.json");
 const diskCache = new Map();
@@ -44,7 +42,6 @@ function persistDiskCache() {
   }
 }
 
-// サイトオリジン取得
 function resolveSiteOrigin() {
   const fromEnv =
     (typeof process !== "undefined" && process.env.SITE) ||
@@ -132,8 +129,6 @@ function resolveLocalArticle(localPath) {
     return null;
   }
 }
-
-// ヘルパー
 
 /** HTML から <meta> の content 値を抽出 (cheerio で DOM パース) */
 function getMeta($, ...properties) {
@@ -255,8 +250,6 @@ async function _doFetchOgp(url) {
   return result;
 }
 
-// カードビルダー
-
 /**
  * mdxJsxFlowElement ノードを構築。
  * @astrojs/mdx が remark プラグインから受け付ける唯一の HTML 注入方法。
@@ -326,8 +319,6 @@ function buildCard(ogp, url, customLabel) {
   );
 }
 
-// ヘルパー: paragraph 分割
-
 /** break ノードで行に分割 */
 function splitByBreaks(children) {
   const lines = [];
@@ -377,8 +368,6 @@ function resolveUrlForOgp(url) {
   return url;
 }
 
-// メインプラグイン
-
 export default function remarkLinkCard() {
   return async (tree) => {
     const tasks = [];
@@ -388,7 +377,6 @@ export default function remarkLinkCard() {
 
       const lines = splitByBreaks(node.children);
 
-      // Skip paragraphs with no card lines
       if (!lines.some(isCardLine)) return;
 
       // Build segments: {type:"card", url, label} | {type:"text", nodes[]}

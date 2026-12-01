@@ -154,8 +154,7 @@
           : `画像をアップロード: _thumbnail${j.ext}`,
         "success",
       );
-      // サーバ側で PNG 変換した場合 (HEIC / 非 PNG 静止画) は変換後の dataUrl を使う
-      // (ブラウザが元形式を <img> でレンダリングできない場合があるため)
+      // サーバーが PNG に変換した場合 (HEIC や PNG 以外の静止画) は、ブラウザが元の形式を <img> で表示できないことがあるので、変換後の dataUrl を使う
       initCropper(j.dataUrl || dataUrl);
     } catch (err) {
       showStatus("アップロード失敗: " + err.message, "error");

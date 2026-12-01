@@ -35,7 +35,7 @@ function toJstDate(val: unknown): Date | undefined {
 /** JST 日付フォーマットを受け付ける Zod スキーマ */
 const jstDate = z.preprocess(toJstDate, z.date());
 
-/** nullable 版（updatedDate 用） */
+/** nullable 版 (updatedDate 用) */
 const jstNullableDate = z.preprocess(toJstDate, z.date().nullable());
 
 const blog = defineCollection({

@@ -1,15 +1,7 @@
 import sharp from "sharp";
 
-// 画像圧縮の共通ロジック。
-// `pnpm file` のアップロード (compress-image → compressUpload) と `pnpm comp` / `pnpm comp:all` / `pnpm force-comp` (recompress) で共有する。
-
-// 方針: サイズを削減する。圧縮の強さは 2 段階のプリセットで切り替える。
-//  - normal : 画質をあまり落とさず削減する標準モード。アップロード保存時・編集保存時・`pnpm comp` で使用する。
-//  - force  : 画質を一段階落としてでも大幅にサイズを削減する強圧縮モード。`pnpm force-comp` で使用する。大きい画像は長辺を縮小し、静止 WebP も再エンコード対象に含める。
-
-// 拡張子について:
-//  - アップロード (compressUpload): 静止画はすべて PNG に変換する。新規ファイルなので拡張子が変わっても記事参照に影響しない。アニメ (GIF / APNG / animated WebP) だけは再エンコードせず元形式を保持する。
-//  - 再圧縮 (recompress): 拡張子を変えると記事内の ![](...) 参照が壊れるため、同じ拡張子で書き戻す (PNG / JPEG、force では静止 WebP も対象)。
+// `pnpm file` のアップロード (compressUpload) と `pnpm comp` / `pnpm force-comp` の再圧縮 (recompress) で使う画像圧縮。
+// アップロードは新しいファイルなので静止画を PNG に変換する。再圧縮は拡張子を変えると記事の ![](...) が切れるので、同じ拡張子で書き戻す。
 
 export const JPEG_EXTS = [".jpg", ".jpeg", ".jpe", ".jfif"];
 
@@ -25,13 +17,8 @@ export const SHARP_FORMAT_TO_EXT = {
   heif: ".heic",
 };
 
-// ---- 圧縮強度プリセット ----
-// pngQuality / jpegQuality / webpQuality: エンコーダ品質 (低いほど高圧縮)。
-// pngEffort  : libimagequant の探索コスト (高いほど高圧縮・低速)。
-// maxDimension: 長辺の上限 px。これを超える画像は縮小する (null で無効)。
-
-// normal は画質・色の劣化を抑えつつサイズを削る標準 (アップロード保存・編集保存・pnpm comp)。
-// force はさらに画質を落としてサイズを最小化する (pnpm force-comp)。
+// normal はアップロード、編集の保存、`pnpm comp` で使い、画質と色をあまり落とさない。force は `pnpm force-comp` で使い、画質を落としてでも小さくする。
+// 品質 (pngQuality / jpegQuality / webpQuality) は低いほど小さくなる。pngEffort は libimagequant の探索量で、高いほど小さく遅い。maxDimension を超える長辺は縮小する (null なら縮小しない)。
 const PRESETS = {
   normal: {
     pngQuality: 80,

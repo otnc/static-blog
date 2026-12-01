@@ -13,7 +13,7 @@ export const COPYRIGHT_HOLDER = "marron.";
 export const COPYRIGHT_SINCE = 2025;
 export const REPOSITORY_URL = `${GITHUB_URL}/static-blog`;
 
-/** ピン止め記事を先頭に、pubDate 降順でソート（元配列は変更しない） */
+/** ピン止め記事を先頭に、pubDate 降順でソート (元の配列は変更しない) */
 export function sortPosts<
   T extends { data: { pinned?: boolean; pubDate: Date } },
 >(posts: T[]): T[] {
@@ -21,10 +21,8 @@ export function sortPosts<
     const ap = a.data.pinned ?? false;
     const bp = b.data.pinned ?? false;
 
-    // One is pinned and the other is not — pinned wins
     if (ap !== bp) return ap ? -1 : 1;
 
-    // Both share the same pinned state — sort by pubDate descending
     return b.data.pubDate.getTime() - a.data.pubDate.getTime();
   });
 }
