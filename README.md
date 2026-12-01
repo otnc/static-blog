@@ -3,13 +3,11 @@
 
 # static-blog
 
-私のブログです。  
-Astro + MDX + JS Plugins で構成されていて、 GitHub Actions でビルドし GitHub Pages で公開されます。  
-<u>*記事・画像などのコンテンツは [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) (クリエイティブ・コモンズ 表示 - 非営利 - 継承 4.0 国際) の下で提供されています。ソースコードは [MIT ライセンス](./LICENSE) です。対象のファイルと例外は [LICENSE-CONTENT](./LICENSE-CONTENT) を参照してください。*</u>
+私のブログ ([blog.montblank.fun](https://blog.montblank.fun)) のソースです。Astro と MDX で書いていて、独自の記法は JS のプラグインで処理しています。GitHub Actions でビルドし、GitHub Pages で公開します。
 
-## 編集者向け
+記事と画像は [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) (クリエイティブ・コモンズ 表示 - 非営利 - 継承 4.0 国際)、ソースコードは [MIT ライセンス](./LICENSE) で提供しています。対象のファイルと例外は [LICENSE-CONTENT](./LICENSE-CONTENT) にあります。
 
-- forkしたあとのセットアップ手順 [README.dev.md](./README.dev.md)
-  - ブログタイトルの変更や既存の記事の削除、画像の差し替えなどを行ってから使用してください。
-- マークダウン記法 [README.writer.md](./README.writer.md)
-  - このテンプレートにはいくつかの特殊記法に対応するためのJSプラグインが含まれています。
+## ドキュメント
+
+- [README.writer.md](./README.writer.md): 記事の書き方と、使える記法
+- [README.dev.md](./README.dev.md): フォークして自分のブログにするときの手順。ブログ名や画像を差し替え、既存の記事を消してから使ってください
