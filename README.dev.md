@@ -32,6 +32,9 @@ export const GITHUB_URL = "https://github.com/you";
 export const PORTFOLIO_URL = "https://your-portfolio.example.com";
 export const AUTHOR_NAME = "あなたの名前";
 export const AUTHOR_BIO = "自己紹介文";
+export const COPYRIGHT_HOLDER = "your-name";
+export const COPYRIGHT_SINCE = 2025;
+export const REPOSITORY_URL = `${GITHUB_URL}/static-blog`;
 ```
 
 | 定数 | 反映先 |
@@ -42,8 +45,10 @@ export const AUTHOR_BIO = "自己紹介文";
 | `TWITTER_HANDLE` | Twitter Card `twitter:site` / `twitter:creator`、フッター・サイドバーのリンク |
 | `GITHUB_URL` | フッター・サイドバー・About ページのリンク |
 | `PORTFOLIO_URL` | フッター・サイドバー・About ページのリンク |
-| `AUTHOR_NAME` | `<meta name="author">`、フッター著作権表記、サイドバー表示名、About ページ |
+| `AUTHOR_NAME` | `<meta name="author">`、サイドバー表示名、About ページ |
 | `AUTHOR_BIO` | サイドバーの自己紹介、About ページの自己紹介 |
+| `COPYRIGHT_HOLDER` / `COPYRIGHT_SINCE` | フッターの著作権表記 (`© 開始年-今年 名義`)。`LICENSE` と `LICENSE-CONTENT` の名義と年も合わせて書き換える |
+| `REPOSITORY_URL` | フッターから MIT ライセンス (`LICENSE`) へのリンク |
 
 > `astro.config.mjs` の `site` は `SITE_URL` を自動参照しているため個別の変更は不要です。
 
@@ -68,8 +73,10 @@ GitHub Pages でカスタムドメインを使う場合はドメインを書き�
 | ファイル | 用途 | 推奨サイズ |
 |---|---|---|
 | `public/icon.png` | ファビコン・ヘッダーロゴ・プロフィールアイコン | 正方形 (512×512 程度) |
-| `public/header.png` | ヘッダーバナー画像 | 横長 (自由) |
-| `public/thumbnail.png` | OGP 画像のデフォルト背景として合成される | 1200×630 |
+| `public/header.png` | ヘッダーバナー画像 (右下にロゴ入り) | 1200×240 |
+| `public/logo.png` | OGP 画像の右下に合成するロゴ (背景透過) | 横長 (自由) |
+| `public/thumbnail.png` | 記事以外のページの OGP 画像 (ロゴ入り) | 1200×630 |
+| `src/assets/og-background.png` | 記事の OGP 画像のデフォルト背景 (ロゴなし) | 1200×630 |
 
 > 記事ごとに OGP 背景を変えたい場合は `public/files/<記事ID>/_thumbnail.png` (1200×630) を配置するか、`pnpm thumbnail` の Web エディタで作成できます。詳細は [README.writer.md](./README.writer.md#サムネイルogp画像のカスタマイズ) を参照。
 
@@ -80,7 +87,7 @@ GitHub Pages でカスタムドメインを使う場合はドメインを書き�
 About ページは `consts.ts` の定数 (`AUTHOR_NAME`、`AUTHOR_BIO`、各URL) を参照していますが、**ページ本文はこのファイルに直接書かれています。** 以下を自分の内容に書き換えてください:
 
 - **「このブログについて」セクション** — ブログの技術構成や説明文
-- **ライセンス表記** — CC BY-NC-SA 4.0 の記述 (変更・削除は自由)
+- **ライセンス表記** — 記事・画像は CC BY-NC-SA 4.0、コードは MIT という記述。自分のブログのライセンスに合わせて、`LICENSE` (コード) と `LICENSE-CONTENT` (記事・画像) も書き換える
 - **リンクセクション** — 定数を参照しているので通常は変更不要。SNS を増減したい場合はここを編集
 
 同様に、`src/components/AboutSidebar.astro` にも「このブログについて」のテキストとライセンス表記があるので、合わせて編集してください。

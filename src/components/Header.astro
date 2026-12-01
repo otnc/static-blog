@@ -3,7 +3,7 @@ import { SITE_TITLE } from "../consts";
 ---
 
 <header class="site-header">
-  <div class="header-inner">
+  <div class="header-inner" box-="double">
     <a href="/" class="site-logo">
       <img src="/icon.png" alt="icon" />
       {SITE_TITLE}
@@ -31,7 +31,13 @@ import { SITE_TITLE } from "../consts";
 </header>
 
 <div class="site-banner" aria-hidden="true">
-  <img src="/header.png" alt="" class="site-banner-img" />
+  <img
+    src="/header.png"
+    alt=""
+    class="site-banner-img"
+    width="1200"
+    height="240"
+  />
 </div>
 
 <script>

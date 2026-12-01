@@ -8,6 +8,10 @@ export const MISSKEY_URL = "https://misskey.otnc.dev/@m";
 export const PORTFOLIO_URL = "https://montblank.fun";
 export const AUTHOR_NAME = "まろん｡";
 export const AUTHOR_BIO = "技術とドメインの話が好きな変な人";
+/** 著作権表示の名義と開始年。LICENSE と LICENSE-CONTENT の表記と合わせる */
+export const COPYRIGHT_HOLDER = "marron.";
+export const COPYRIGHT_SINCE = 2025;
+export const REPOSITORY_URL = `${GITHUB_URL}/static-blog`;
 
 /** ピン止め記事を先頭に、pubDate 降順でソート（元配列は変更しない） */
 export function sortPosts<
