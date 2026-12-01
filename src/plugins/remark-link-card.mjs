@@ -10,36 +10,49 @@ import matter from "gray-matter";
 import { decode as decodeHtmlEntities } from "he";
 import { load as cheerioLoad } from "cheerio";
 
-// ビルド時メモリキャッシュ (同一ビルド内での重複フェッチ防止)
-const ogpCache = new Map();
+// 取得結果はリポジトリに保存し、CI でも使う。外部サイトの取得はビルドのたびに失敗しうるので、一度取れたカードはデプロイしても変わらないようにする。
+// 新しい URL はローカルのビルドで取得して追記される。取り直すときは `pnpm ogp:refresh` を使う。`OGP_CACHE=0` ならキャッシュを読み書きしない。
+export const CACHE_PATH = path.resolve(
+  process.cwd(),
+  "src/data/link-card-cache.json",
+);
+const CACHE_ENABLED = process.env.OGP_CACHE !== "0";
+const CACHE_WRITABLE = CACHE_ENABLED && !process.env.CI;
+const FAILURE_RETRY_MS = 24 * 60 * 60 * 1000;
 
-// ローカルの dev / build だけで使う OGP のディスクキャッシュ。外部 OGP の再取得 (1件ごとに5秒でタイムアウト) を省いて速くする。
-// CI では使わずに毎回取得するので、デプロイされるサイトは変わらない。取得に失敗した結果 (null) は保存せず、次回に取り直す。`OGP_CACHE=0` で無効にできる。
-const DISK_CACHE_ENABLED = !process.env.CI && process.env.OGP_CACHE !== "0";
-const DISK_CACHE_PATH = path.resolve(process.cwd(), ".cache/ogp.json");
-const diskCache = new Map();
+const FETCH_TIMEOUT_MS = 10_000;
+const MAX_HEAD_BYTES = 512 * 1024;
+const USER_AGENT =
+  "Mozilla/5.0 (compatible; static-blog-link-card/1.0; +https://blog.montblank.fun)";
+// Cloudflare などが bot に返す確認ページ。成功として保存すると、カードのタイトルがこの文言になる
+const BOT_CHALLENGE_TITLE =
+  /^(Just a moment\.\.\.|Client Challenge|Attention Required!.*|Access denied)$/i;
 
-if (DISK_CACHE_ENABLED) {
+/** @type {Map<string, {title: string, description: string, image: string | null, siteName: string, fetchedAt: string} | {failedAt: string, reason: string}>} */
+const fileCache = new Map();
+let fileCacheDirty = false;
+
+if (CACHE_ENABLED) {
   try {
-    const raw = fs.readFileSync(DISK_CACHE_PATH, "utf8");
-    for (const [k, v] of Object.entries(JSON.parse(raw))) diskCache.set(k, v);
+    for (const [url, entry] of Object.entries(
+      JSON.parse(fs.readFileSync(CACHE_PATH, "utf8")),
+    )) {
+      fileCache.set(url, entry);
+    }
   } catch {
-    // キャッシュ未作成 or 破損時は無視 (空から開始)
+    // キャッシュ未作成 or 破損時は空から始める
   }
 }
 
-function persistDiskCache() {
-  try {
-    fs.mkdirSync(path.dirname(DISK_CACHE_PATH), { recursive: true });
-    // U+2028(LS)/U+2029(PS) はJSONとして正当だがエディタが警告を出すためエスケープ。
-    // パース結果は同一。
-    const json = JSON.stringify(Object.fromEntries(diskCache))
-      .replace(/\u2028/g, "\\u2028")
-      .replace(/\u2029/g, "\\u2029");
-    fs.writeFileSync(DISK_CACHE_PATH, json);
-  } catch {
-    // 書き込み失敗は致命的でないため無視
-  }
+/** Writes the cache with sorted keys so that diffs stay small. */
+export function persistCache() {
+  if (!CACHE_WRITABLE || !fileCacheDirty) return;
+  const sorted = Object.fromEntries(
+    [...fileCache.entries()].sort(([a], [b]) => a.localeCompare(b)),
+  );
+  fs.mkdirSync(path.dirname(CACHE_PATH), { recursive: true });
+  fs.writeFileSync(CACHE_PATH, `${JSON.stringify(sorted, null, 2)}\n`);
+  fileCacheDirty = false;
 }
 
 function resolveSiteOrigin() {
@@ -96,7 +109,6 @@ function resolveLocalArticle(localPath) {
   const slug = slugMatch[2];
   const contentDir = path.resolve(process.cwd(), "src/content/blog");
 
-  // .mdx or .md を探す
   let filePath = null;
   for (const ext of [".mdx", ".md"]) {
     const candidate = path.join(contentDir, `${slug}${ext}`);
@@ -141,113 +153,208 @@ function getMeta($, ...properties) {
   return null;
 }
 
-/** レスポンスから <head> 部分のみを読み取る (最大 32KB) */
+/**
+ * Reads the response up to </head> (at most MAX_HEAD_BYTES) and decodes it with the page's charset.
+ * Pages such as Amazon put </head> past 60 KB, so a small fixed limit loses the meta tags.
+ */
 async function readHead(res) {
+  const chunks = [];
+  let total = 0;
+  let tail = "";
   const reader = res.body?.getReader();
-  if (!reader) return res.text();
-
-  const decoder = new TextDecoder();
-  let html = "";
-  const MAX_BYTES = 32 * 1024;
-  let totalBytes = 0;
-
-  try {
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      totalBytes += value.length;
-      html += decoder.decode(value, { stream: true });
-      // </head> を見つけたら残りは不要
-      if (/<\/head>/i.test(html)) break;
-      if (totalBytes >= MAX_BYTES) break;
+  if (reader) {
+    try {
+      while (total < MAX_HEAD_BYTES) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        chunks.push(value);
+        total += value.length;
+        const text = tail + Buffer.from(value).toString("latin1");
+        if (/<\/head>/i.test(text)) break;
+        tail = text.slice(-6);
+      }
+    } finally {
+      reader.cancel().catch(() => {});
     }
-  } finally {
-    reader.cancel().catch(() => {});
   }
-  return html;
+  const bytes = Buffer.concat(chunks);
+  const charset =
+    res.headers.get("content-type")?.match(/charset=["']?([\w-]+)/i)?.[1] ??
+    bytes
+      .subarray(0, 4096)
+      .toString("latin1")
+      .match(/<meta[^>]+charset=["']?([\w-]+)/i)?.[1] ??
+    "utf-8";
+  try {
+    return new TextDecoder(charset).decode(bytes);
+  } catch {
+    return new TextDecoder("utf-8").decode(bytes);
+  }
 }
+
+function hostnameOf(url) {
+  try {
+    return new URL(url).hostname;
+  } catch {
+    return url;
+  }
+}
+
+async function fetchWithRetry(url, init) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const res = await fetch(url, {
+        ...init,
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+      });
+      if ((res.status === 429 || res.status >= 500) && attempt === 0) continue;
+      return res;
+    } catch (error) {
+      if (attempt > 0) throw error;
+    }
+  }
+}
+
+/** npm's package pages answer bots with a Cloudflare challenge, so read the registry instead. */
+async function fetchNpmPackage(url) {
+  const name = new URL(url).pathname.match(
+    /^\/package\/((?:@[^/]+\/)?[^/]+)/,
+  )?.[1];
+  if (!name) throw new Error("npm のパッケージ名を URL から読めません");
+  const res = await fetchWithRetry(
+    `https://registry.npmjs.org/${name.replace("/", "%2f")}/latest`,
+    {
+      headers: { "User-Agent": USER_AGENT, Accept: "application/json" },
+    },
+  );
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const pkg = await res.json();
+  return {
+    title: pkg.name ?? name,
+    description: pkg.description ?? "",
+    image: null,
+    siteName: "npm",
+  };
+}
+
+async function fetchPageOgp(url) {
+  const res = await fetchWithRetry(url, {
+    headers: {
+      "User-Agent": USER_AGENT,
+      Accept: "text/html,application/xhtml+xml",
+      "Accept-Language": "ja,en;q=0.8",
+    },
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+  const $ = cheerioLoad(await readHead(res));
+  const pageUrl = res.url || url;
+  const title =
+    getMeta($, "og:title", "twitter:title") ??
+    ($("title").first().text().trim() || url);
+  if (BOT_CHALLENGE_TITLE.test(title))
+    throw new Error("ボット判定のページが返りました");
+  const description =
+    getMeta($, "og:description", "twitter:description", "description") ?? "";
+  const rawImage = getMeta(
+    $,
+    "og:image",
+    "og:image:secure_url",
+    "twitter:image",
+  );
+  let image = null;
+  if (rawImage) {
+    try {
+      image = new URL(rawImage, pageUrl).href;
+    } catch {
+      image = null;
+    }
+  }
+  const siteName = getMeta($, "og:site_name") ?? hostnameOf(pageUrl);
+
+  return {
+    title: decodeHtmlEntities(title),
+    description: decodeHtmlEntities(description),
+    image,
+    siteName: decodeHtmlEntities(siteName),
+  };
+}
+
+/**
+ * Fetches OGP metadata for a remote URL without touching the cache.
+ * Throws when the page cannot be fetched, so callers can report the reason.
+ *
+ * @example
+ * const ogp = await fetchOgpLive("https://example.com"); // { title, description, image, siteName }
+ */
+export async function fetchOgpLive(url) {
+  return hostnameOf(url) === "www.npmjs.com"
+    ? fetchNpmPackage(url)
+    : fetchPageOgp(url);
+}
+
+/**
+ * Records a fetch result in the cache. A failure keeps an earlier successful entry,
+ * so a temporary outage does not erase a card that used to work.
+ */
+export function recordResult(url, ogp, reason) {
+  if (ogp) {
+    fileCache.set(url, { ...ogp, fetchedAt: new Date().toISOString() });
+  } else if (!fileCache.get(url)?.title) {
+    fileCache.set(url, { failedAt: new Date().toISOString(), reason });
+  } else {
+    return;
+  }
+  fileCacheDirty = true;
+}
+
+export function cachedUrls() {
+  return [...fileCache.keys()];
+}
+
+// 同じビルドの中で同じ URL を2回取得しないように、取得中の Promise を共有する
+const inFlight = new Map();
+
+const warnedFailures = new Set();
 
 async function fetchOgp(url) {
-  if (ogpCache.has(url)) return ogpCache.get(url);
-
-  // ローカル永続キャッシュにヒットすればネットへ行かない (CI では無効)
-  if (DISK_CACHE_ENABLED && diskCache.has(url)) {
-    const cached = diskCache.get(url);
-    ogpCache.set(url, cached);
-    return cached;
-  }
-
-  // 同一 URL の並行フェッチを防止 (Promise を共有)
-  const promise = _doFetchOgp(url);
-  ogpCache.set(url, promise);
-  const result = await promise;
-  ogpCache.set(url, result);
-
-  // 成功結果のみローカルへ永続化 (失敗 null は保存せず次回再取得)
-  if (DISK_CACHE_ENABLED && result) {
-    diskCache.set(url, result);
-    persistDiskCache();
-  }
-  return result;
-}
-
-async function _doFetchOgp(url) {
-  let result = null;
-  try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 5000);
-
-    const res = await fetch(url, {
-      signal: controller.signal,
-      headers: {
-        "User-Agent": "Mozilla/5.0 (compatible; LinkCard/1.0)",
-        Accept: "text/html,application/xhtml+xml",
-        // Range ヘッダーで先頭部分のみリクエスト (対応サーバーのみ)
-        Range: "bytes=0-32767",
-      },
-    });
-    clearTimeout(timer);
-
-    if (!res.ok && res.status !== 206) {
-      return null;
+  const cached = fileCache.get(url);
+  if (cached?.title) return cached;
+  // 失敗した URL は、CI では取り直さず、ローカルでは1日経つまで取り直さない
+  if (
+    cached?.failedAt &&
+    (process.env.CI ||
+      Date.now() - Date.parse(cached.failedAt) < FAILURE_RETRY_MS)
+  ) {
+    if (!warnedFailures.has(url)) {
+      warnedFailures.add(url);
+      console.warn(
+        `[link-card] 前回 OGP を取得できなかった URL です: ${url} (${cached.reason})`,
+      );
     }
-
-    // レスポンスをストリーミングで読み、</head> を検出したら打ち切り
-    const html = await readHead(res);
-    const $ = cheerioLoad(html);
-
-    const title =
-      getMeta($, "og:title", "twitter:title") ??
-      ($("title").first().text().trim() || url);
-
-    const description =
-      getMeta($, "og:description", "twitter:description", "description") ?? "";
-
-    const image =
-      getMeta($, "og:image", "og:image:secure_url", "twitter:image") ?? null;
-
-    const siteName =
-      getMeta($, "og:site_name") ??
-      (() => {
-        try {
-          return new URL(url).hostname;
-        } catch {
-          return url;
-        }
-      })();
-
-    result = {
-      title: decodeHtmlEntities(title),
-      description: decodeHtmlEntities(description),
-      image,
-      siteName: decodeHtmlEntities(siteName),
-    };
-  } catch {
-    result = null;
+    return null;
   }
+  if (inFlight.has(url)) return inFlight.get(url);
 
-  ogpCache.set(url, result);
-  return result;
+  const promise = fetchOgpLive(url).then(
+    (ogp) => {
+      if (CACHE_ENABLED) recordResult(url, ogp, null);
+      return ogp;
+    },
+    (error) => {
+      const reason =
+        error?.name === "TimeoutError"
+          ? "timeout"
+          : String(error?.message ?? error);
+      console.warn(
+        `[link-card] OGP を取得できませんでした: ${url} (${reason})`,
+      );
+      if (CACHE_ENABLED) recordResult(url, null, reason);
+      return null;
+    },
+  );
+  inFlight.set(url, promise);
+  return promise;
 }
 
 /**
@@ -438,5 +545,7 @@ export default function remarkLinkCard() {
         if (i !== -1) parent.children.splice(i, 1, ...replacements);
       }),
     );
+
+    persistCache();
   };
 }

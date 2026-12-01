@@ -15,6 +15,7 @@
     "format": "prettier --write ./src/ ./scripts/",
     "new": "node scripts/create-article.mjs",
     "thumbnail": "node scripts/edit-thumbnail.mjs",
+    "ogp:refresh": "node scripts/refresh-ogp.mjs",
     "file": "node scripts/upload-file.mjs",
     "comp": "node scripts/compress-files.mjs",
     "comp:all": "node scripts/compress-files.mjs --all",
