@@ -52,7 +52,6 @@ const SHARP_STATIC_EXTS = [
 const HEIC_EXTS = [".heic", ".heif"];
 const IMAGE_EXTS = [...SHARP_STATIC_EXTS, ...HEIC_EXTS];
 
-// 動画形式
 const VIDEO_EXTS = [
   // Web 標準 / モダン
   ".mp4",
@@ -84,7 +83,6 @@ const VIDEO_EXTS = [
   ".rm",
   ".rmvb",
 ];
-// 音声形式
 const AUDIO_EXTS = [
   // Web 標準 / モダン
   ".mp3",
@@ -113,7 +111,6 @@ const AUDIO_EXTS = [
 const PDF_EXTS = [".pdf"];
 
 const MIME_BY_EXT = {
-  // image
   ".png": "image/png",
   ".apng": "image/apng",
   ".jpg": "image/jpeg",
@@ -129,7 +126,6 @@ const MIME_BY_EXT = {
   ".svg": "image/svg+xml",
   ".heic": "image/heic",
   ".heif": "image/heif",
-  // video
   ".mp4": "video/mp4",
   ".m4v": "video/mp4",
   ".webm": "video/webm",
@@ -148,7 +144,6 @@ const MIME_BY_EXT = {
   ".vob": "video/dvd",
   ".rm": "application/vnd.rn-realmedia",
   ".rmvb": "application/vnd.rn-realmedia-vbr",
-  // audio
   ".mp3": "audio/mpeg",
   ".wav": "audio/wav",
   ".ogg": "audio/ogg",
@@ -165,7 +160,6 @@ const MIME_BY_EXT = {
   ".mid": "audio/midi",
   ".midi": "audio/midi",
   ".amr": "audio/amr",
-  // pdf
   ".pdf": "application/pdf",
 };
 
@@ -240,15 +234,15 @@ function loadKuromoji() {
 // CJK統合漢字 / ひらがな / カタカナ / 全角英数記号
 const HAS_JAPANESE_RE = /[぀-ゟ゠-ヿ㐀-䶿一-鿿＀-￯]/;
 
+// ひらがな / カタカナ / 半角カタカナ のみで構成された文字列
+const KANA_ONLY_RE = /^[぀-ゟ゠-ヿｦ-ﾟ]+$/;
+
 /**
  * 日本語混じり文字列をローマ字に変換する。
  * - kuromoji で形態素解析し、各形態素の reading (カタカナ) を wanakana でローマ字化
  * - 連続する日本語形態素はハイフンで区切る (yama-no-shashin)
  * - 非日本語部分 (ASCII, 数字, 記号) はそのまま温存し、後段の sanitize に委ねる
  */
-// ひらがな / カタカナ / 半角カタカナ のみで構成された文字列
-const KANA_ONLY_RE = /^[぀-ゟ゠-ヿｦ-ﾟ]+$/;
-
 async function japaneseToRomaji(text) {
   // 半角カタカナを全角に揃えておく (wanakana が確実に処理できる)
   const normalized = text.normalize("NFKC");

@@ -548,7 +548,7 @@
     }
   }
 
-  // キャンバスをコンテナの FILL 割合に収めて中央配置（初期表示・回転後共通）
+  // キャンバスをコンテナの FILL 割合に収めて中央配置 (初期表示と回転後で共通)
   // viewMode: 1 では cropBox 制約で setCanvasData が縮小できないため clear/crop で囲む
   const CANVAS_FILL = 0.85;
   function fitCanvasWithMargin() {

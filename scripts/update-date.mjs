@@ -41,7 +41,7 @@ function resolveArticleId(explicit, field) {
 }
 
 function updateFrontmatterField(text, field, value) {
-  // 改行コード（LF / CRLF）に依存せずフロントマターを検出
+  // 改行コード (LF / CRLF) に依存せずフロントマターを検出
   const fmMatch = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (!fmMatch) {
     throw new Error("フロントマターが見つかりません。");

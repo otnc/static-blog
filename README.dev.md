@@ -1,27 +1,23 @@
-# テンプレートとして使う方へ
+# フォークして自分のブログにする
 
-このリポジトリをフォークまたはクローンして自分のブログとして使うための手順です。
+このリポジトリをフォークまたはクローンして、自分のブログとして使うための手順です。
 
----
+## 前提
 
-## 0. 前提
-
-- **Node.js** 24 以上
-- **pnpm** 12.0.0 以上
-- GitHub Pages でのデプロイを想定 (`.github/workflows/deploy.yml` 同梱)
+- Node.js 24 以上
+- pnpm 12.0.0 以上
+- デプロイ先は GitHub Pages (`.github/workflows/deploy.yml` を同梱)
 
 ```bash
 pnpm install
 pnpm dev     # ローカル開発サーバー
-pnpm build   # 静的ビルド（dist/）
+pnpm build   # 静的ビルド (dist/)
 pnpm preview # ビルド結果のプレビュー
 ```
 
----
-
 ## 1. `src/consts.ts` を書き換える
 
-**ここを変えるだけで、ヘッダー、フッター、OGP、RSS、About ページ、サイドバー、metaタグなど、サイト全体に反映されます。**
+サイト名、URL、SNS のリンク、著作権表示はこのファイルにまとめてあります。ヘッダー、フッター、OGP、RSS、About ページ、サイドバー、meta タグはここの値を参照します。
 
 ```ts
 export const SITE_TITLE = "あなたのブログ名";
@@ -39,168 +35,70 @@ export const REPOSITORY_URL = `${GITHUB_URL}/static-blog`;
 
 | 定数 | 反映先 |
 |---|---|
-| `SITE_TITLE` | ヘッダー、OGP `og:title` / `og:site_name`、RSS フィードタイトル、`<title>` タグ |
-| `SITE_DESCRIPTION` | OGP `og:description`、RSS、`<meta name="description">` |
-| `SITE_URL` | OGP URL、canonical URL、`astro.config.mjs` の `site`、RSS |
-| `TWITTER_HANDLE` | Twitter Card `twitter:site` / `twitter:creator`、フッター・サイドバーのリンク |
-| `GITHUB_URL` | フッター・サイドバー・About ページのリンク |
-| `PORTFOLIO_URL` | フッター・サイドバー・About ページのリンク |
-| `AUTHOR_NAME` | `<meta name="author">`、サイドバー表示名、About ページ |
-| `AUTHOR_BIO` | サイドバーの自己紹介、About ページの自己紹介 |
-| `COPYRIGHT_HOLDER` / `COPYRIGHT_SINCE` | フッターの著作権表記 (`© 開始年-今年 名義`)。`LICENSE` と `LICENSE-CONTENT` の名義と年も合わせて書き換える |
+| `SITE_TITLE` | ヘッダー、OGP の `og:title` と `og:site_name`、RSS のフィード名、`<title>` |
+| `SITE_DESCRIPTION` | OGP の `og:description`、RSS、`<meta name="description">` |
+| `SITE_URL` | OGP の URL、canonical URL、`astro.config.mjs` の `site`、RSS |
+| `TWITTER_HANDLE` | Twitter Card の `twitter:site` と `twitter:creator`、フッターとサイドバーのリンク |
+| `GITHUB_URL` | フッター、サイドバー、About ページのリンク |
+| `PORTFOLIO_URL` | フッター、サイドバー、About ページのリンク |
+| `AUTHOR_NAME` | `<meta name="author">`、サイドバーの表示名、About ページ |
+| `AUTHOR_BIO` | サイドバーと About ページの自己紹介 |
+| `COPYRIGHT_HOLDER` / `COPYRIGHT_SINCE` | フッターの著作権表示 (`© 開始年-今年 名義`)。`LICENSE` と `LICENSE-CONTENT` の名義と年も合わせて書き換える |
 | `REPOSITORY_URL` | フッターから MIT ライセンス (`LICENSE`) へのリンク |
 
-> `astro.config.mjs` の `site` は `SITE_URL` を自動参照しているため個別の変更は不要です。
+`astro.config.mjs` の `site` は `SITE_URL` を参照しているので、個別に書き換える必要はありません。
 
----
+## 2. ドメインを設定する
 
-## 2. ドメイン設定
+`public/CNAME` には GitHub Pages で使うカスタムドメインを書きます。カスタムドメインを使わないなら削除してください。
 
-### `public/CNAME`
+`.env.example` を `.env` にコピーし、`SITE` を `SITE_URL` と同じ URL にします。`remark-link-card` プラグインが、ローカル記事へのリンクの OGP を取得するときに使います。
 
-GitHub Pages でカスタムドメインを使う場合はドメインを書き換えてください。
-カスタムドメインを使わない場合はファイルを削除してください。
-
-### `.env.example`
-
-`SITE` の値を `SITE_URL` と同じ URL に変更してください。
-このファイルは `remark-link-card` プラグインがローカルリンクの OGP を取得するために使います。
-
----
-
-## 3. 画像の差し替え
+## 3. 画像を差し替える
 
 | ファイル | 用途 | 推奨サイズ |
 |---|---|---|
-| `public/icon.png` | ファビコン・ヘッダーロゴ・プロフィールアイコン | 正方形 (512×512 程度) |
-| `public/header.png` | ヘッダーバナー画像 (右下にロゴ入り) | 1200×240 |
-| `public/logo.png` | OGP 画像の右下に合成するロゴ (背景透過) | 横長 (自由) |
+| `public/icon.png` | ファビコン、ヘッダーのロゴ、プロフィールのアイコン | 正方形 (512×512 程度) |
+| `public/header.png` | ヘッダーの下のバナー (右下にロゴ入り) | 1200×240 |
+| `public/logo.png` | 記事の OGP 画像の右下に重ねるロゴ (背景透過) | 横長 (自由) |
 | `public/thumbnail.png` | 記事以外のページの OGP 画像 (ロゴ入り) | 1200×630 |
 | `src/assets/og-background.png` | 記事の OGP 画像のデフォルト背景 (ロゴなし) | 1200×630 |
 
-> 記事ごとに OGP 背景を変えたい場合は `public/files/<記事ID>/_thumbnail.png` (1200×630) を配置するか、`pnpm thumbnail` の Web エディタで作成できます。詳細は [README.writer.md](./README.writer.md#サムネイルogp画像のカスタマイズ) を参照。
+記事ごとに OGP 画像の背景を変える方法は [README.writer.md](./README.writer.md#ogp-画像の背景を変える) にあります。
 
----
+## 4. About ページとサイドバーの本文を書き換える
 
-## 4. `src/pages/about.astro` を編集する
+About ページは `consts.ts` の定数を参照していますが、本文は `src/pages/about.astro` に直接書いてあります。次の部分を自分の内容に書き換えてください。
 
-About ページは `consts.ts` の定数 (`AUTHOR_NAME`、`AUTHOR_BIO`、各URL) を参照していますが、**ページ本文はこのファイルに直接書かれています。** 以下を自分の内容に書き換えてください:
+- 「このブログについて」の説明文
+- ライセンス表記 (記事と画像は CC BY-NC-SA 4.0、コードは MIT)。ライセンスを変えるなら `LICENSE` (コード) と `LICENSE-CONTENT` (記事と画像) も書き換える
+- リンクの一覧。定数を参照しているので、SNS を増減するときだけ編集する
 
-- **「このブログについて」セクション** — ブログの技術構成や説明文
-- **ライセンス表記** — 記事・画像は CC BY-NC-SA 4.0、コードは MIT という記述。自分のブログのライセンスに合わせて、`LICENSE` (コード) と `LICENSE-CONTENT` (記事・画像) も書き換える
-- **リンクセクション** — 定数を参照しているので通常は変更不要。SNS を増減したい場合はここを編集
+`src/components/AboutSidebar.astro` のライセンス表記も同じように書き換えます。
 
-同様に、`src/components/AboutSidebar.astro` にも「このブログについて」のテキストとライセンス表記があるので、合わせて編集してください。
+## 5. テーマカラーを変える (任意)
 
----
+色は `src/styles/global.css` の先頭にまとめてあります。色の値は色相ごとのトークン (`--paper-*`、`--night-*`、`--sakura-*` など) に書き、ライトとダークで切り替わる役割のトークン (`--accent`、`--text-primary` など) がそれを参照します。アクセントカラーを変えるなら `--sakura-*` の値を書き換えてください。
 
-## 5. テーマカラー (任意)
+OGP 画像のサイト名の色は CSS を参照できないので、`src/pages/og/[slug].png.ts` に直接書いてあります。
 
-`src/styles/global.css` の CSS カスタムプロパティを編集します。
+コードブロックのハイライトのテーマは `astro.config.mjs` の `shikiConfig.themes` で変えられます (デフォルトはライトが `github-light`、ダークが `tokyo-night`)。
 
-```css
-/* ライトテーマ */
-:root {
-  --accent: #6c5ce7;        /* メインのアクセントカラー */
-  --accent-hover: #5b4cdb;
-}
+## 6. 記事を書く
 
-/* ダークテーマ */
-[data-theme="dark"] {
-  --accent: #a78bfa;
-  --accent-hover: #c4b5fd;
-}
-```
+`pnpm new` で記事を作ります。フロントマターの書き方、記法、画像の置き場所、ファイル管理 (`pnpm file`) と OGP 画像の編集 (`pnpm thumbnail`) の使い方は [README.writer.md](./README.writer.md) にあります。
 
-コードブロックのシンタックスハイライトテーマは `astro.config.mjs` の `shikiConfig.themes` で変更できます (デフォルト: `github-light` / `tokyo-night`)。
+## 7. デプロイする
 
----
+`main` ブランチに push すると、`.github/workflows/deploy.yml` がビルドして GitHub Pages に公開します。
 
-## 6. 記事の書き方
+1. リポジトリの Settings → Pages → Source を GitHub Actions にする
+2. カスタムドメインを使うなら `public/CNAME` と DNS を設定する
+3. `main` に push する
 
-### 新しい記事を作成
+## 8. サンプル記事を消す
 
-```bash
-pnpm new
-```
+フォークしたら、次の2つを消すと記事のない状態になります。
 
-対話形式で記事 ID・タイトル・タグなどを入力すると、`src/content/blog/<id>.mdx` と `public/files/<id>/` が自動生成されます。
-
-### フロントマターの項目
-
-```yaml
----
-title: "記事タイトル"
-description: "記事の説明"
-pubDate: "2026-04-11"          # YYYY-MM-DD（JST）
-updatedDate: null               # 更新日（任意）
-tags: ["タグ1", "タグ2"]
-pinned: false                   # トップに固定表示
-hidden: false                   # 一覧・RSS から非表示
----
-```
-
-### 画像の配置
-
-記事に使う画像は `public/files/<記事ID>/` に置き、MDX 内では以下のように参照します:
-
-```md
-![alt](/files/<記事ID>/image.png)
-```
-
-### ファイル管理 (任意)
-
-```bash
-pnpm file                   # article/<id> ブランチ上で実行すると自動で対象記事を判定
-pnpm file <記事ID>           # 明示指定
-```
-
-ブラウザに VSCode 風のファイル管理画面が立ち上がり、`public/files/<記事ID>/` の中身を一覧・プレビュー・リネーム・削除・コピー (Markdown 埋め込み記法/URL) できます。画像 / 動画 / 音声 / PDF に対応。画像 (HEIC 含む) は自動で PNG 化、動画 / 音声 / PDF はそのまま保存されます。さらに画像はその場で `pnpm thumbnail` 同等の編集 (トリミング・回転・反転・1px ナッジ) も可能です。
-
-### 記事ごとの OGP 画像 (任意)
-
-```bash
-pnpm thumbnail              # article/<id> ブランチ上で実行すると自動で対象記事を判定
-pnpm thumbnail <記事ID>      # 明示指定
-```
-
-ブラウザに Web エディタが立ち上がり、トリミング・回転・反転・1px ナッジ (キーボードショートカット対応) で 1200×630 px のサムネイル背景を編集できます。保存すると `public/files/<記事ID>/_thumbnail.png` に書き出され、次回ビルドで反映されます (サイズが不正だとビルドエラーで止まります)。
-
-### 対応している記法
-
-標準 Markdown に加え、多数の拡張記法に対応しています。
-詳細は `README.writer.md` を参照してください。
-
----
-
-## 7. デプロイ
-
-同梱の `.github/workflows/deploy.yml` が `main` ブランチへの push 時に自動ビルド&GitHub Pages デプロイを行います。
-
-1. リポジトリの **Settings → Pages → Source** を **GitHub Actions** に設定
-2. カスタムドメインを使う場合は `public/CNAME` と DNS を設定
-3. `main` に push すれば自動デプロイ
-
----
-
-## 8. 既存のサンプル記事を削除する
-
-フォーク後、以下を削除すればまっさらな状態になります:
-
-- `src/content/blog/` 内の `.mdx` ファイルをすべて削除
-- `public/files/` 内のフォルダをすべて削除
-
----
-
-## 変更箇所チェックリスト
-
-| # | 対象 | 必須 |
-|---|---|---|
-| 1 | `src/consts.ts` の全定数 | ✅ |
-| 2 | `public/CNAME` (ドメイン変更 or 削除) | ✅ |
-| 3 | `.env.example` の `SITE` | ✅ |
-| 4 | `public/icon.png` / `header.png` / `thumbnail.png` | ✅ |
-| 5 | `src/pages/about.astro` の本文 | ✅ |
-| 6 | `src/components/AboutSidebar.astro` の「このブログについて」テキスト | ✅ |
-| 7 | `src/styles/global.css` のテーマカラー | 任意 |
-| 8 | サンプル記事の削除 | 任意 |
+- `src/content/blog/` の `.mdx` ファイル
+- `public/files/` のフォルダ

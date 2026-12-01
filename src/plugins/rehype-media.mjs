@@ -6,8 +6,6 @@
  */
 import { visit } from "unist-util-visit";
 
-// メディアタイプ定義
-
 const EXT_TO_TYPE = {
   ".mp4": "video",
   ".webm": "video",
@@ -28,8 +26,6 @@ const KNOWN_TYPES = new Set([
   "twitter",
   "x",
 ]);
-
-// ヘルパー
 
 function getExtension(url) {
   try {
@@ -81,8 +77,6 @@ function resolveType(src, properties) {
   const ext = getExtension(src);
   return EXT_TO_TYPE[ext] ?? null;
 }
-
-// ビルダー
 
 function buildVideo(src, alt) {
   return {
@@ -339,8 +333,6 @@ function buildTwitter(src) {
     ],
   };
 }
-
-// メインプラグイン
 
 export default function rehypeMedia() {
   return (tree) => {
