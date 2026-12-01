@@ -441,7 +441,7 @@ OGP 画像 (SNS シェア時のプレビュー) の **背景は記事ごとに�
 
 ### デフォルト
 
-何もしなければ全記事共通で `public/thumbnail.png` が背景に使われます。
+何もしなければ全記事共通で `src/assets/og-background.png` が背景に使われ、右下に `public/logo.png` のロゴが合成されます。
 
 ### Web エディタで作る
 

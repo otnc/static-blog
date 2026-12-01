@@ -151,7 +151,7 @@ export default function remarkGithubAlerts() {
       const bodyHtml = node.children.map(serializeNode).join("");
 
       const html = [
-        `<div class="github-alert ${config.className}" role="note">`,
+        `<div class="github-alert ${config.className}" box-="square" role="note">`,
         `  <p class="alert-title">${config.icon} ${config.label}</p>`,
         bodyHtml,
         `</div>`,
