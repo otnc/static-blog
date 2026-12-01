@@ -7,7 +7,7 @@ import fs from "fs";
 import path from "path";
 import { visit } from "unist-util-visit";
 import matter from "gray-matter";
-import he from "he";
+import { decode as decodeHtmlEntities } from "he";
 import { load as cheerioLoad } from "cheerio";
 
 // ビルド時メモリキャッシュ (同一ビルド内での重複フェッチ防止)
@@ -242,10 +242,10 @@ async function _doFetchOgp(url) {
       })();
 
     result = {
-      title: he.decode(title),
-      description: he.decode(description),
+      title: decodeHtmlEntities(title),
+      description: decodeHtmlEntities(description),
       image,
-      siteName: he.decode(siteName),
+      siteName: decodeHtmlEntities(siteName),
     };
   } catch {
     result = null;

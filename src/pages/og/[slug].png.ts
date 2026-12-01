@@ -13,7 +13,7 @@ const TARGET_HEIGHT = 630;
 
 // 生成済み PNG の永続キャッシュ。
 // キーは「出力に影響する全要素」のハッシュ (タイトル・サイト名・サムネイル内容・下記レンダリングコードのバージョン)。レンダリング処理 (satori レイアウト/フォント/sharp 設定) を変更したら CACHE_VERSION を上げてキャッシュを無効化すること。
-const CACHE_VERSION = "3";
+const CACHE_VERSION = "4";
 const CACHE_DIR = path.resolve(".cache/og");
 
 // public/thumbnail.png is this background with the logo baked in. Article OG images darken the background,
@@ -211,11 +211,13 @@ export const GET: APIRoute = async ({ props }) => {
                 },
               ]
             : []),
-          // Article title
+          // Article title. Satori paints positioned boxes above in-flow ones (as CSS does),
+          // so the text boxes are positioned too, or the absolute background would cover them.
           {
             type: "div",
             props: {
               style: {
+                position: "relative",
                 display: "flex",
                 flexGrow: "1",
                 alignItems: "center",
@@ -243,6 +245,7 @@ export const GET: APIRoute = async ({ props }) => {
             type: "div",
             props: {
               style: {
+                position: "relative",
                 display: "flex",
                 alignItems: "center",
                 paddingBottom: "40px",
