@@ -7,7 +7,7 @@ import fs from "fs";
 import path from "path";
 import { visit } from "unist-util-visit";
 import matter from "gray-matter";
-import he from "he";
+import { decode as decodeHtmlEntities } from "he";
 import { load as cheerioLoad } from "cheerio";
 
 // ビルド時メモリキャッシュ (同一ビルド内での重複フェッチ防止)
@@ -17,8 +17,7 @@ const ogpCache = new Map();
 // 目的: ローカルの dev / build で外部 OGP の再取得 (1件5秒タイムアウト) を避けて高速化する。
 // 重要: CI ではバイパスし常にライブ取得するため、デプロイ成果物の挙動は一切変わらない。
 //       失敗(null)はキャッシュしない (次回再取得)。`OGP_CACHE=0` で一時無効化可能。
-const DISK_CACHE_ENABLED =
-  !process.env.CI && process.env.OGP_CACHE !== "0";
+const DISK_CACHE_ENABLED = !process.env.CI && process.env.OGP_CACHE !== "0";
 const DISK_CACHE_PATH = path.resolve(process.cwd(), ".cache/ogp.json");
 const diskCache = new Map();
 
@@ -243,10 +242,10 @@ async function _doFetchOgp(url) {
       })();
 
     result = {
-      title: he.decode(title),
-      description: he.decode(description),
+      title: decodeHtmlEntities(title),
+      description: decodeHtmlEntities(description),
       image,
-      siteName: he.decode(siteName),
+      siteName: decodeHtmlEntities(siteName),
     };
   } catch {
     result = null;

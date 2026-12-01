@@ -30,12 +30,33 @@ mixin tool-btn-icon(id, iconName, title)
   span.sep(role="separator")
 
   .nudge-pad(role="group", aria-label="1pxずつ移動")
-    +tool-btn-icon("nudgeUp", "keyboard_arrow_up", "上に1px (↑ / Shift+↑ で 10px)")
-    +tool-btn-icon("nudgeLeft", "keyboard_arrow_left", "左に1px (← / Shift+← で 10px)")
-    +tool-btn-icon("nudgeDown", "keyboard_arrow_down", "下に1px (↓ / Shift+↓ で 10px)")
-    +tool-btn-icon("nudgeRight", "keyboard_arrow_right", "右に1px (→ / Shift+→ で 10px)")
+    +tool-btn-icon(
+      "nudgeUp",
+      "keyboard_arrow_up",
+      "上に1px (↑ / Shift+↑ で 10px)",
+    )
+    +tool-btn-icon(
+      "nudgeLeft",
+      "keyboard_arrow_left",
+      "左に1px (← / Shift+← で 10px)",
+    )
+    +tool-btn-icon(
+      "nudgeDown",
+      "keyboard_arrow_down",
+      "下に1px (↓ / Shift+↓ で 10px)",
+    )
+    +tool-btn-icon(
+      "nudgeRight",
+      "keyboard_arrow_right",
+      "右に1px (→ / Shift+→ で 10px)",
+    )
 
-  +tool-btn("reset", "restart_alt", "リセット", "トリミング枠と変形をリセット (0キー)")
+  +tool-btn(
+    "reset",
+    "restart_alt",
+    "リセット",
+    "トリミング枠と変形をリセット (0キー)",
+  )
 
   span.spacer
 

@@ -30,10 +30,26 @@ mixin edit-btn-icon(id, iconName, title)
     span.sep(role="separator")
 
     .nudge-pad(role="group", aria-label="1pxずつ移動")
-      +edit-btn-icon("editNudgeUp", "keyboard_arrow_up", "上に1px (↑ / Shift+↑ で 10px)")
-      +edit-btn-icon("editNudgeLeft", "keyboard_arrow_left", "左に1px (← / Shift+← で 10px)")
-      +edit-btn-icon("editNudgeDown", "keyboard_arrow_down", "下に1px (↓ / Shift+↓ で 10px)")
-      +edit-btn-icon("editNudgeRight", "keyboard_arrow_right", "右に1px (→ / Shift+→ で 10px)")
+      +edit-btn-icon(
+        "editNudgeUp",
+        "keyboard_arrow_up",
+        "上に1px (↑ / Shift+↑ で 10px)",
+      )
+      +edit-btn-icon(
+        "editNudgeLeft",
+        "keyboard_arrow_left",
+        "左に1px (← / Shift+← で 10px)",
+      )
+      +edit-btn-icon(
+        "editNudgeDown",
+        "keyboard_arrow_down",
+        "下に1px (↓ / Shift+↓ で 10px)",
+      )
+      +edit-btn-icon(
+        "editNudgeRight",
+        "keyboard_arrow_right",
+        "右に1px (→ / Shift+→ で 10px)",
+      )
 
     +edit-btn("editReset", "restart_alt", "リセット", "リセット (0)")
 
