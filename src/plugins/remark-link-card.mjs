@@ -51,7 +51,11 @@ export function persistCache() {
     [...fileCache.entries()].sort(([a], [b]) => a.localeCompare(b)),
   );
   fs.mkdirSync(path.dirname(CACHE_PATH), { recursive: true });
-  fs.writeFileSync(CACHE_PATH, `${JSON.stringify(sorted, null, 2)}\n`);
+  // U+2028 / U+2029 are valid in JSON but editors flag them as unusual line terminators; the escaped form parses to the same string.
+  const json = JSON.stringify(sorted, null, 2)
+    .replaceAll(" ", "\\u2028")
+    .replaceAll(" ", "\\u2029");
+  fs.writeFileSync(CACHE_PATH, `${json}\n`);
   fileCacheDirty = false;
 }
 
