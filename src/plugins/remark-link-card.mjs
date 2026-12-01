@@ -312,6 +312,10 @@ export function cachedUrls() {
   return [...fileCache.keys()];
 }
 
+export function hasCachedOgp(url) {
+  return Boolean(fileCache.get(url)?.title);
+}
+
 // 同じビルドの中で同じ URL を2回取得しないように、取得中の Promise を共有する
 const inFlight = new Map();
 

@@ -1,6 +1,6 @@
 {
   "https://addons.mozilla.org/firefox/addon/%E5%86%B7%E7%AC%91%E3%83%81%E3%82%A7%E3%83%83%E3%82%AB%E3%83%BC-for-twitter/": {
-    "failedAt": "2026-12-01T12:52:36.888Z",
+    "failedAt": "2026-12-01T14:42:08.563Z",
     "reason": "ボット判定のページが返りました"
   },
   "https://amzn.asia/d/01Ca0OYO": {
@@ -123,7 +123,7 @@
     "fetchedAt": "2026-12-01T12:52:05.033Z"
   },
   "https://github.com/otnc/blog": {
-    "failedAt": "2026-12-01T12:52:04.380Z",
+    "failedAt": "2026-12-01T14:42:08.687Z",
     "reason": "HTTP 404"
   },
   "https://github.com/otnc/captcha-like-fake-captcha": {
@@ -218,7 +218,7 @@
     "fetchedAt": "2026-12-01T12:52:06.814Z"
   },
   "https://hta.oto.im/": {
-    "failedAt": "2026-12-01T12:52:06.701Z",
+    "failedAt": "2026-12-01T14:42:08.287Z",
     "reason": "fetch failed"
   },
   "https://ja.wikipedia.org/wiki/%E3%83%89%E3%83%A1%E3%82%A4%E3%83%B3%E3%83%8F%E3%83%83%E3%82%AF": {
@@ -327,7 +327,7 @@
     "fetchedAt": "2026-12-01T12:52:08.919Z"
   },
   "https://presentation.oto.im/": {
-    "failedAt": "2026-12-01T12:52:08.661Z",
+    "failedAt": "2026-12-01T14:42:08.353Z",
     "reason": "fetch failed"
   },
   "https://qiita.com/minoringo/items/ddbab02b4d27f1f13500": {
@@ -380,7 +380,7 @@
     "fetchedAt": "2026-12-01T12:52:10.131Z"
   },
   "https://twitter.com/fun_oribu3": {
-    "failedAt": "2026-12-01T12:52:10.184Z",
+    "failedAt": "2026-12-01T14:42:09.059Z",
     "reason": "HTTP 404"
   },
   "https://twitter.com/onnenai_w57": {

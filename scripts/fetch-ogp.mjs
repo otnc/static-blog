@@ -1,5 +1,7 @@
-// Re-fetches the OGP metadata of link cards and rewrites src/data/link-card-cache.json.
-// Usage: pnpm ogp:refresh [part-of-url ...]   (no argument refreshes every URL)
+// Fetches the OGP metadata of link cards into src/data/link-card-cache.json without building the site.
+// Usage:
+//   pnpm ogp                          fetch only links that have no OGP yet (new or previously failed)
+//   pnpm ogp:refresh [part-of-url ...] refetch every link, or only the ones containing a given part
 import fs from "node:fs";
 import path from "node:path";
 import {
@@ -7,11 +9,14 @@ import {
   recordResult,
   persistCache,
   cachedUrls,
+  hasCachedOgp,
 } from "../src/plugins/remark-link-card.mjs";
 
 const CONCURRENCY = 4;
 const blogDir = path.resolve("src/content/blog");
-const filters = process.argv.slice(2);
+const args = process.argv.slice(2);
+const missingOnly = args.includes("--missing");
+const filters = args.filter((arg) => arg !== "--missing");
 
 const urlsInArticles = fs
   .readdirSync(blogDir)
@@ -23,9 +28,19 @@ const urlsInArticles = fs
   ])
   .map((match) => match[1]);
 
-const urls = [...new Set([...urlsInArticles, ...cachedUrls()])]
+const urls = [
+  ...new Set(
+    missingOnly ? urlsInArticles : [...urlsInArticles, ...cachedUrls()],
+  ),
+]
+  .filter((url) => !missingOnly || !hasCachedOgp(url))
   .filter((url) => filters.length === 0 || filters.some((f) => url.includes(f)))
   .sort();
+
+if (urls.length === 0) {
+  console.log("取得が必要なリンクはありません。");
+  process.exit(0);
+}
 
 let failed = 0;
 const queue = [...urls];
