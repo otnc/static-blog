@@ -96,7 +96,7 @@ Cloudflare Workers Builds で、`main` ブランチに push するたびにビ�
 
 1. `wrangler.jsonc` の `name` を自分の Worker 名にする
 2. Cloudflare のダッシュボードの Workers & Pages → Create → Import a repository でこのリポジトリを選ぶ。ビルドコマンドは `pnpm build`、デプロイコマンドは `npx wrangler deploy` にする
-3. カスタムドメインを使うなら、Worker の Settings → Domains & Routes で追加する (ドメインが同じ Cloudflare アカウントにある場合)
+3. カスタムドメインを使うなら、Worker の Settings → Domains & Routes で追加する (ドメインが同じ Cloudflare アカウントにある場合)。`wrangler.jsonc` は本番の `workers.dev` の URL を無効にしているので (`workers_dev: false`)、カスタムドメインを使わないなら `true` にする
 4. `main` に push する
 
 静的アセットは1ファイル 25 MiB までです。大きい動画は `ffmpeg` などで圧縮してから置いてください。

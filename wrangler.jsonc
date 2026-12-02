@@ -3,6 +3,9 @@
   "name": "static-blog",
   "main": "./worker/index.ts",
   "compatibility_date": "2026-12-02",
+  // 本番は blog.montblank.fun だけで配信する。workers.dev はブランチのプレビュー URL にだけ使う
+  "workers_dev": false,
+  "preview_urls": true,
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
