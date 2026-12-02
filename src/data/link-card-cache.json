@@ -1,6 +1,6 @@
 {
   "https://addons.mozilla.org/firefox/addon/%E5%86%B7%E7%AC%91%E3%83%81%E3%82%A7%E3%83%83%E3%82%AB%E3%83%BC-for-twitter/": {
-    "failedAt": "2026-12-01T15:27:56.702Z",
+    "failedAt": "2026-12-02T08:20:35.445Z",
     "reason": "ボット判定のページが返りました"
   },
   "https://amzn.asia/d/01Ca0OYO": {
@@ -73,12 +73,40 @@
     "siteName": "Domingo -ドミンゴ-",
     "fetchedAt": "2026-12-01T15:25:58.632Z"
   },
+  "https://findy-code.io/media/articles/interview-yusukebe": {
+    "title": "「OSS開発者の憂鬱」のその先へ、AI時代にHono作者が見ている景色 - Findy Media",
+    "description": "多くのユーザーに届くOSSには、つくる楽しさだけでは済まない現実があります。IssueやPRへの対応、期待との向き合い、説明責任。さらに近年は、AIが生成した低品質なIssueやPR、いわゆるAI Slopも、新たな負荷としてのしかかっています。YAPC::Fukuoka 2025で「OSS開発者の憂鬱」を語った、Hono作者の和田氏に、巨大OSSの開発リーダーとして見えている苦悩と、それでも続ける理由を伺いました。",
+    "image": "https://storage.findy-code.io/storage/blobs/proxy/eyJfcmFpbHMiOnsiZGF0YSI6MTEzOTczLCJwdXIiOiJibG9iX2lkIn19--521566b1a604512fb7b392a22014c3ab549378b7/ogp_yusukebe.png",
+    "siteName": "Findy",
+    "fetchedAt": "2026-12-02T05:20:59.531Z"
+  },
+  "https://funmary.app/": {
+    "title": "Funmary",
+    "description": "公立はこだて未来大学の学生向けの時間割・休講通知アプリ (非公式)",
+    "image": "https://funmary.app/brand/og-image.png",
+    "siteName": "Funmary",
+    "fetchedAt": "2026-12-02T07:50:11.088Z"
+  },
   "https://gandi.net": {
     "title": "Gandi.net: ドメイン名、メールボックス、ウェブホスティング、SSL/TLS証明書",
     "description": "➤ Manage your websites, your emails, your SSL certificates, and VPS servers. ✅ Included with a domain name: 1 SSL certificate, Unlimited aliases & forwarding, and our LiveDNS.",
     "image": "https://www.gandi.net/static/images/social/gandi_socials_opengraphs_facebook_HOME.5db99ad1538d.jpg",
     "siteName": "Gandi.net",
     "fetchedAt": "2026-12-01T15:25:59.798Z"
+  },
+  "https://github.com/AoTofu/my-claude-system-prompt": {
+    "title": "GitHub - AoTofu/my-claude-system-prompt",
+    "description": "Contribute to AoTofu/my-claude-system-prompt development by creating an account on GitHub.",
+    "image": "https://opengraph.githubassets.com/d1567a9871d9863301679eb8453a7fb985cc537aa9bbb4b9e93883fe7f2f6855/AoTofu/my-claude-system-prompt",
+    "siteName": "GitHub",
+    "fetchedAt": "2026-12-02T07:38:58.464Z"
+  },
+  "https://github.com/funmary-app/funmary": {
+    "title": "GitHub - funmary-app/funmary: Funmary (ファンマリー) \"公立はこだて未来大学の学生向けの便利な総合 Web アプリ\"",
+    "description": "Funmary (ファンマリー) \"公立はこだて未来大学の学生向けの便利な総合 Web アプリ\". Contribute to funmary-app/funmary development by creating an account on GitHub.",
+    "image": "https://opengraph.githubassets.com/acffcaad3cf0010eefb966e5ee20f4e54082c0482e5b4f04678202477e8c5ce1/funmary-app/funmary",
+    "siteName": "GitHub",
+    "fetchedAt": "2026-12-02T06:12:41.874Z"
   },
   "https://github.com/indentier/indentier": {
     "title": "GitHub - indentier/indentier: A silly formatter that hides braces, semicolons and commas in the right margin — letting curly-brace languages pretend they're Python or Ruby.",
@@ -123,7 +151,7 @@
     "fetchedAt": "2026-12-01T15:26:01.329Z"
   },
   "https://github.com/otnc/blog": {
-    "failedAt": "2026-12-01T15:27:56.559Z",
+    "failedAt": "2026-12-02T08:20:35.357Z",
     "reason": "HTTP 404"
   },
   "https://github.com/otnc/captcha-like-fake-captcha": {
@@ -139,6 +167,13 @@
     "image": "https://repository-images.githubusercontent.com/1070569842/5f94dab8-a62f-487d-88d7-63284acc3610",
     "siteName": "GitHub",
     "fetchedAt": "2026-12-01T15:26:02.589Z"
+  },
+  "https://github.com/otnc/dotclaude": {
+    "title": "GitHub - otnc/dotclaude: My Claude files",
+    "description": "My Claude files. Contribute to otnc/dotclaude development by creating an account on GitHub.",
+    "image": "https://opengraph.githubassets.com/c79115150a50b551dd40a39edaf279b361df57b78a3afff59f66818ef4311278/otnc/dotclaude",
+    "siteName": "GitHub",
+    "fetchedAt": "2026-12-02T05:05:03.825Z"
   },
   "https://github.com/otnc/dowa": {
     "title": "GitHub - otnc/dowa: dowa means どわーw (冷笑) / 冷笑を検知しますw",
@@ -168,12 +203,61 @@
     "siteName": "GitHub",
     "fetchedAt": "2026-12-01T15:26:03.337Z"
   },
+  "https://github.com/otnc/hono-feed": {
+    "title": "GitHub - otnc/hono-feed: RSS, Atom and JSON Feed for Hono — done right.",
+    "description": "RSS, Atom and JSON Feed for Hono — done right. Contribute to otnc/hono-feed development by creating an account on GitHub.",
+    "image": "https://opengraph.githubassets.com/969c3a2619a52aab07eb29217458778d4bf1c3057fdbef9a3189920b82367ae8/otnc/hono-feed",
+    "siteName": "GitHub",
+    "fetchedAt": "2026-12-02T05:05:03.662Z"
+  },
+  "https://github.com/otnc/migenv": {
+    "title": "GitHub - otnc/migenv: Migrate .env and .dev.vars files to match their .example templates without changing existing values.",
+    "description": "Migrate .env and .dev.vars files to match their .example templates without changing existing values. - otnc/migenv",
+    "image": "https://opengraph.githubassets.com/3355292a59551b85b84ff425926a4c0f6f23c76791be85de99dbe52436205c72/otnc/migenv",
+    "siteName": "GitHub",
+    "fetchedAt": "2026-12-02T05:05:03.925Z"
+  },
   "https://github.com/otnc/NoShift.js": {
     "title": "GitHub - otnc/NoShift.js: Write JavaScript without pressing the Shift key.",
     "description": "Write JavaScript without pressing the Shift key. Contribute to otnc/NoShift.js development by creating an account on GitHub.",
     "image": "https://opengraph.githubassets.com/391236e024789528623753bc9f49619d19bea18bb23c4d5c042fe9219e05dcf3/otnc/NoShift.js",
     "siteName": "GitHub",
     "fetchedAt": "2026-12-01T15:26:01.654Z"
+  },
+  "https://github.com/otnc/package-license-viewer": {
+    "title": "GitHub - otnc/package-license-viewer: Shows the license of every dependency inline, dimmed at the end of the line.",
+    "description": "Shows the license of every dependency inline, dimmed at the end of the line. - otnc/package-license-viewer",
+    "image": "https://opengraph.githubassets.com/1e6fdb86253067e34b5548e41091bbd808e171e47cbb48b610a65d46345a22b8/otnc/package-license-viewer",
+    "siteName": "GitHub",
+    "fetchedAt": "2026-12-02T05:05:04.480Z"
+  },
+  "https://github.com/otnc/skills_ajimi-review": {
+    "title": "GitHub - otnc/skills_ajimi-review: An Agent Skill for reviewing pull requests and local changes.",
+    "description": "An Agent Skill for reviewing pull requests and local changes. - otnc/skills_ajimi-review",
+    "image": "https://opengraph.githubassets.com/362c4e468c6f5ecdcfca4e589abace7b4deef3269ac7d0850400b7a8fb49e90d/otnc/skills_ajimi-review",
+    "siteName": "GitHub",
+    "fetchedAt": "2026-12-02T06:12:41.962Z"
+  },
+  "https://github.com/otnc/skills_fix-unnatural-line-breaks": {
+    "title": "GitHub - otnc/skills_fix-unnatural-line-breaks: Agent Skill that detects and fixes unnatural mid-sentence line breaks in Markdown docs and code comments (English/Japanese). Install with npx skills add.",
+    "description": "Agent Skill that detects and fixes unnatural mid-sentence line breaks in Markdown docs and code comments (English/Japanese). Install with npx skills add. - otnc/skills_fix-unnatural-line-breaks",
+    "image": "https://opengraph.githubassets.com/f8d8f2dc5cc94419e7a54d7824707a3783a23a23aae4fd2296098440668a9b07/otnc/skills_fix-unnatural-line-breaks",
+    "siteName": "GitHub",
+    "fetchedAt": "2026-12-02T07:40:51.412Z"
+  },
+  "https://github.com/otnc/skills_japanese-style": {
+    "title": "GitHub - otnc/skills_japanese-style: AI エージェントが日本語の文章を書く・直すときに、構成、文体、用語、表記を整えるスキルです。会話での回答や進捗報告、手順書、要約、コードコメント、コミットメッセージや PR の説明に使えます。",
+    "description": "AI エージェントが日本語の文章を書く・直すときに、構成、文体、用語、表記を整えるスキルです。会話での回答や進捗報告、手順書、要約、コードコメント、コミットメッセージや PR の説明に使えます。 - otnc/skills_japanese-style",
+    "image": "https://opengraph.githubassets.com/5cdfaabbbebc670d187ef61103472874639fab9afb501d4584e87952a392f644/otnc/skills_japanese-style",
+    "siteName": "GitHub",
+    "fetchedAt": "2026-12-02T06:12:42.049Z"
+  },
+  "https://github.com/otnc/skills_maketest": {
+    "title": "GitHub - otnc/skills_maketest: An Agent Skill for designing and writing tests that catch unintended behavior changes while keeping CI fast.",
+    "description": "An Agent Skill for designing and writing tests that catch unintended behavior changes while keeping CI fast. - otnc/skills_maketest",
+    "image": "https://opengraph.githubassets.com/52be0f33a68b87f45b0349d93aa785de3e0b4147677a335151b13d00855d0707/otnc/skills_maketest",
+    "siteName": "GitHub",
+    "fetchedAt": "2026-12-02T06:12:41.923Z"
   },
   "https://github.com/otnc/web-presentation": {
     "title": "GitHub - otnc/web-presentation: 対面/音声通話時を想定したWebプレゼンです。 スクリーン・プロジェクターやモニターがない時に使えます。 Zoomなどよりは軽量で動作が早いはずです。",
@@ -218,7 +302,7 @@
     "fetchedAt": "2026-12-01T15:26:04.174Z"
   },
   "https://hta.oto.im/": {
-    "failedAt": "2026-12-01T15:27:56.503Z",
+    "failedAt": "2026-12-02T08:20:35.211Z",
     "reason": "fetch failed"
   },
   "https://ja.wikipedia.org/wiki/%E3%83%89%E3%83%A1%E3%82%A4%E3%83%B3%E3%83%8F%E3%83%83%E3%82%AF": {
@@ -319,6 +403,41 @@
     "siteName": "NoShift.js",
     "fetchedAt": "2026-12-01T15:26:06.319Z"
   },
+  "https://opensource.guide/ja/how-to-contribute/": {
+    "title": "オープンソースにコントリビュートする方法",
+    "description": "オープンソースにコントリビュートしたいですか？このガイドではオープンソースへのコントリビュートの方法を、初めての人だけでなく熟練の方にも紹介します。",
+    "image": "https://opensource.guide/assets/images/cards/contribute.png",
+    "siteName": "Open Source Guides",
+    "fetchedAt": "2026-12-02T05:10:52.969Z"
+  },
+  "https://opensource.guide/ja/starting-a-project/": {
+    "title": "オープンソースプロジェクトを始めよう",
+    "description": "オープンソースの世界のことをもっと学び、あなた自身のプロジェクトを立ち上げる準備をしましょう。",
+    "image": "https://opensource.guide/assets/images/cards/beginner.png",
+    "siteName": "Open Source Guides",
+    "fetchedAt": "2026-12-02T05:10:52.810Z"
+  },
+  "https://opensource.jp/osd/osd-japanese.html": {
+    "title": "オープンソースの定義 (v1.9) 注釈付",
+    "description": "「オープンソース」とは、単にソースコードが入手できるということだけを意味するのではありません。「オープンソース…",
+    "image": "https://s0.wp.com/_si/?t=eyJpbWciOiJodHRwczpcL1wvaTAud3AuY29tXC9vcGVuc291cmNlLmpwXC93cC1jb250ZW50XC91cGxvYWRzXC8yMDIwXC8wOVwvY3JvcHBlZC1vc2ctanAxODBmYi5wbmc_Zml0PTUxMiUyQzUxMiZzc2w9MSIsInR4dCI6Ik9wZW4gU291cmNlIEdyb3VwIEphcGFuIC0gXHUzMGFhXHUzMGZjXHUzMGQ3XHUzMGYzXHUzMGJkXHUzMGZjXHUzMGI5XHUzMGZiXHUzMGIwXHUzMGViXHUzMGZjXHUzMGQ3XHUzMGZiXHUzMGI4XHUzMGUzXHUzMGQxXHUzMGYzIiwidGVtcGxhdGUiOiJlZGdlIiwiZm9udCI6IiIsImJsb2dfaWQiOjE4Mjg3NTkzN30.31iuE_84bfHSRGKtkgPLedUC55o3J8VBQuL4kyg9AL4MQ",
+    "siteName": "Open Source Group Japan - オープンソース・グループ・ジャパン",
+    "fetchedAt": "2026-12-02T05:36:35.957Z"
+  },
+  "https://opensource.jp/osd/osd19/": {
+    "title": "オープンソースの定義 (v1.9) 注釈付",
+    "description": "「オープンソース」とは、単にソースコードが入手できるということだけを意味するのではありません。「オープンソース…",
+    "image": "https://s0.wp.com/_si/?t=eyJpbWciOiJodHRwczpcL1wvaTAud3AuY29tXC9vcGVuc291cmNlLmpwXC93cC1jb250ZW50XC91cGxvYWRzXC8yMDIwXC8wOVwvY3JvcHBlZC1vc2ctanAxODBmYi5wbmc_Zml0PTUxMiUyQzUxMiZzc2w9MSIsInR4dCI6Ik9wZW4gU291cmNlIEdyb3VwIEphcGFuIC0gXHUzMGFhXHUzMGZjXHUzMGQ3XHUzMGYzXHUzMGJkXHUzMGZjXHUzMGI5XHUzMGZiXHUzMGIwXHUzMGViXHUzMGZjXHUzMGQ3XHUzMGZiXHUzMGI4XHUzMGUzXHUzMGQxXHUzMGYzIiwidGVtcGxhdGUiOiJlZGdlIiwiZm9udCI6IiIsImJsb2dfaWQiOjE4Mjg3NTkzN30.31iuE_84bfHSRGKtkgPLedUC55o3J8VBQuL4kyg9AL4MQ",
+    "siteName": "Open Source Group Japan - オープンソース・グループ・ジャパン",
+    "fetchedAt": "2026-12-02T05:48:22.889Z"
+  },
+  "https://opensource.org/osd": {
+    "title": "The Open Source Definition",
+    "description": "Introduction Open source doesn’t just mean access to the source code. The distribution terms of open source software must comply with the following criteria: 1. Free Redistribution The licens…",
+    "image": "https://s0.wp.com/_si/?t=eyJpbWciOiJodHRwczpcL1wvaTAud3AuY29tXC9vcGVuc291cmNlLm9yZ1wvd3AtY29udGVudFwvdXBsb2Fkc1wvMjAyM1wvMDNcL2Nyb3BwZWQtT1NJLWhvcml6b250YWwtbGFyZ2UucG5nP2ZpdD0xMzg4JTJDNDk2JnF1YWxpdHk9ODAmc3NsPTEiLCJ0eHQiOiJPcGVuIFNvdXJjZSBJbml0aWF0aXZlIiwidGVtcGxhdGUiOiJlZGdlIiwiZm9udCI6IiIsImJsb2dfaWQiOjIxMDMxODg5MX0.zx6fB47YZ__2Qx3P9vS_rk_Xdn4G1Fkz1bo80TDevRwMQ",
+    "siteName": "Open Source Initiative",
+    "fetchedAt": "2026-12-02T05:10:52.937Z"
+  },
   "https://otaru.jp/blog/7670": {
     "title": "小樽潮風高校Project「第七回小樽まちめぐりスタンプラリー」開催！",
     "description": "",
@@ -327,7 +446,7 @@
     "fetchedAt": "2026-12-01T15:26:06.066Z"
   },
   "https://presentation.oto.im/": {
-    "failedAt": "2026-12-01T15:27:56.567Z",
+    "failedAt": "2026-12-02T08:20:35.247Z",
     "reason": "fetch failed"
   },
   "https://qiita.com/minoringo/items/ddbab02b4d27f1f13500": {
@@ -380,7 +499,7 @@
     "fetchedAt": "2026-12-01T15:26:07.223Z"
   },
   "https://twitter.com/fun_oribu3": {
-    "failedAt": "2026-12-01T15:27:57.114Z",
+    "failedAt": "2026-12-02T08:20:35.780Z",
     "reason": "HTTP 404"
   },
   "https://twitter.com/onnenai_w57": {
@@ -494,5 +613,12 @@
     "image": "https://ss.yusukebe.com/c4b5d85b2df950797fe388fac7f23d3cc1b2bb87445a53c2ba3af9e05bdc7a65.png",
     "siteName": "yusukebe.com",
     "fetchedAt": "2026-12-01T15:26:08.894Z"
+  },
+  "https://zenn.dev/yusukebe/articles/3fd5bc6ea341c9": {
+    "title": "OSSにおけるAI Slop問題の何が問題なのか？",
+    "description": "",
+    "image": "https://res.cloudinary.com/zenn/image/upload/s--cfFQC8dH--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:OSS%25E3%2581%25AB%25E3%2581%258A%25E3%2581%2591%25E3%2582%258BAI%2520Slop%25E5%2595%258F%25E9%25A1%258C%25E3%2581%25AE%25E4%25BD%2595%25E3%2581%258C%25E5%2595%258F%25E9%25A1%258C%25E3%2581%25AA%25E3%2581%25AE%25E3%2581%258B%25EF%25BC%259F%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:yusukebe%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EtL0FPaDE0R2pIMWY1VlpnSFMwLUJwekhzZjRGYXN0R1ZYTlpfZFh1U2pwdWNMNGc9czI1MC1j%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+    "siteName": "Zenn",
+    "fetchedAt": "2026-12-02T05:20:58.939Z"
   }
 }
