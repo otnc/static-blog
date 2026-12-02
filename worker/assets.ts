@@ -30,3 +30,11 @@ export const withNoindex = (response: Response) => {
   tagged.headers.set("X-Robots-Tag", "noindex");
   return tagged;
 };
+
+// 静的アセットは .md を text/markdown、.mdx を text/mdx で返す。
+// text/mdx だと表示せずにダウンロードするブラウザもあるので、どちらも UTF-8 のプレーンテキストとして返す
+export const asUtf8PlainText = (response: Response) => {
+  const text = new Response(response.body, response);
+  text.headers.set("Content-Type", "text/plain; charset=utf-8");
+  return text;
+};

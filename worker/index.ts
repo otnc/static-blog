@@ -4,6 +4,7 @@
 import { Hono } from "hono";
 import { serveArticle } from "./article";
 import { notFound, passThrough } from "./assets";
+import { utf8Charset } from "./charset";
 import { serveRss } from "./feed";
 import { serveIndex } from "./index-page";
 import { type AppEnv, POSTS_PATH } from "./posts";
@@ -11,6 +12,7 @@ import { serveSitemap } from "./sitemap";
 
 const app = new Hono<AppEnv>();
 
+app.use(utf8Charset);
 app.get(POSTS_PATH, notFound);
 app.get("/", serveIndex);
 app.get("/index.html", serveIndex);

@@ -4,6 +4,7 @@ import {
   fetchForRewrite,
   notFound,
   passThrough,
+  asUtf8PlainText,
   withNoindex,
   withoutValidators,
 } from "./assets";
@@ -27,8 +28,18 @@ const hideFromArticleNav = (
       .transform(response),
   );
 
+const RAW_SOURCE_PATH = /^\/article\/[^/]+\.mdx?$/;
+
 /** 記事本体、.md/.mdx の生ファイル、旧 URL の転送、OG 画像 */
 export const serveArticle = async (c: Context<AppEnv>) => {
+  const response = await serveArticleAsset(c);
+  const { pathname } = new URL(c.req.url);
+  return response.ok && RAW_SOURCE_PATH.test(pathname)
+    ? asUtf8PlainText(response)
+    : response;
+};
+
+const serveArticleAsset = async (c: Context<AppEnv>) => {
   const { posts } = await loadPosts(c);
   const now = Date.now();
   const { pathname } = new URL(c.req.url);
