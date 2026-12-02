@@ -101,12 +101,15 @@ const SITE_TITLE_VALUE = resolveSiteTitle();
  * HTTP 不要で GitHub Actions 上でも確実に動作。
  */
 function resolveLocalArticle(localPath) {
-  if (localArticleCache.has(localPath)) return localArticleCache.get(localPath);
+  // 見出しへのリンク (/article/{slug}/#見出し) やクエリ付きでも同じ記事のカードにする
+  const articlePath = new URL(localPath, "https://local.invalid").pathname;
+  if (localArticleCache.has(articlePath))
+    return localArticleCache.get(articlePath);
 
   // /article/{slug} or /article/{slug}/ からスラッグを抽出
-  const slugMatch = localPath.match(/^\/(article|blog)\/([^/]+)\/?$/);
+  const slugMatch = articlePath.match(/^\/(article|blog)\/([^/]+)\/?$/);
   if (!slugMatch) {
-    localArticleCache.set(localPath, null);
+    localArticleCache.set(articlePath, null);
     return null;
   }
 
@@ -123,7 +126,7 @@ function resolveLocalArticle(localPath) {
   }
 
   if (!filePath) {
-    localArticleCache.set(localPath, null);
+    localArticleCache.set(articlePath, null);
     return null;
   }
 
@@ -138,10 +141,10 @@ function resolveLocalArticle(localPath) {
       siteName: SITE_TITLE_VALUE || "Blog",
     };
 
-    localArticleCache.set(localPath, result);
+    localArticleCache.set(articlePath, result);
     return result;
   } catch {
-    localArticleCache.set(localPath, null);
+    localArticleCache.set(articlePath, null);
     return null;
   }
 }
