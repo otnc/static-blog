@@ -4,6 +4,7 @@ import satori from "satori";
 import sharp from "sharp";
 import { SITE_TITLE } from "../../consts";
 import { findCustomThumbnailPath } from "../../utils/thumbnail";
+import { jst } from "../../utils/jst";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -12,8 +13,8 @@ const TARGET_WIDTH = 1200;
 const TARGET_HEIGHT = 630;
 
 // 生成済み PNG の永続キャッシュ。
-// キーは「出力に影響する全要素」のハッシュ (タイトル・サイト名・サムネイル内容・下記レンダリングコードのバージョン)。レンダリング処理 (satori レイアウト/フォント/sharp 設定) を変更したら CACHE_VERSION を上げてキャッシュを無効化すること。
-const CACHE_VERSION = "4";
+// キーは「出力に影響する全要素」のハッシュ (タイトル・公開日・サイト名・サムネイル内容・下記レンダリングコードのバージョン)。レンダリング処理 (satori レイアウト/フォント/sharp 設定) を変更したら CACHE_VERSION を上げてキャッシュを無効化すること。
+const CACHE_VERSION = "5";
 const CACHE_DIR = path.resolve(".cache/og");
 
 // public/thumbnail.png is this background with the logo baked in. Article OG images darken the background, so they start from the logo-free version and draw the logo on top at the same size and position.
@@ -41,10 +42,11 @@ function thumbnailSourceSignature(slug: string): string {
   return `default:${fileHash(DEFAULT_BACKGROUND_PATH)}:${fileHash(LOGO_PATH)}`;
 }
 
-function cacheKeyFor(title: string, slug: string): string {
+function cacheKeyFor(title: string, date: string, slug: string): string {
   const sig = [
     CACHE_VERSION,
     title,
+    date,
     SITE_TITLE,
     thumbnailSourceSignature(slug),
   ].join("\0");
@@ -125,15 +127,26 @@ export const getStaticPaths: GetStaticPaths = async () => {
     .filter((post) => !post.data.hidden)
     .map((post) => ({
       params: { slug: post.id },
-      props: { title: post.data.title, slug: post.id },
+      props: {
+        title: post.data.title,
+        date: jst(post.data.pubDate).format("YYYY/MM/DD"),
+        slug: post.id,
+      },
     }));
 };
 
 export const GET: APIRoute = async ({ props }) => {
-  const { title, slug } = props as { title: string; slug: string };
+  const { title, date, slug } = props as {
+    title: string;
+    date: string;
+    slug: string;
+  };
 
   // 永続キャッシュ判定 (タイトル・サムネイル内容が同じなら再生成不要)
-  const cacheFile = path.join(CACHE_DIR, `${cacheKeyFor(title, slug)}.png`);
+  const cacheFile = path.join(
+    CACHE_DIR,
+    `${cacheKeyFor(title, date, slug)}.png`,
+  );
   if (fs.existsSync(cacheFile)) {
     const cached = fs.readFileSync(cacheFile);
     return new Response(cached as any, {
@@ -238,29 +251,45 @@ export const GET: APIRoute = async ({ props }) => {
               },
             },
           },
-          // Site name at bottom
+          // Publication date and site name at bottom
           {
             type: "div",
             props: {
               style: {
                 position: "relative",
                 display: "flex",
+                flexDirection: "column",
                 alignItems: "center",
+                gap: "8px",
                 paddingBottom: "40px",
               },
-              children: {
-                type: "div",
-                props: {
-                  style: {
-                    fontSize: "28px",
-                    fontWeight: "700",
-                    // sakura-300 in global.css; satori cannot read CSS custom properties.
-                    color: "#f4a9c4",
-                    textShadow: "0 2px 6px rgba(0,0,0,0.5)",
+              children: [
+                {
+                  type: "div",
+                  props: {
+                    style: {
+                      fontSize: "26px",
+                      fontWeight: "700",
+                      color: "#ffffff",
+                      textShadow: "0 2px 6px rgba(0,0,0,0.5)",
+                    },
+                    children: date,
                   },
-                  children: SITE_TITLE,
                 },
-              },
+                {
+                  type: "div",
+                  props: {
+                    style: {
+                      fontSize: "28px",
+                      fontWeight: "700",
+                      // sakura-300 in global.css; satori cannot read CSS custom properties.
+                      color: "#f4a9c4",
+                      textShadow: "0 2px 6px rgba(0,0,0,0.5)",
+                    },
+                    children: SITE_TITLE,
+                  },
+                },
+              ],
             },
           },
         ],
