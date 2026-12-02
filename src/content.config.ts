@@ -54,24 +54,33 @@ const blog = defineCollection({
   loader: withoutPrivateInProduction(
     glob({ base: "./src/content/blog", pattern: "**/*.{md,mdx}" }),
   ),
-  schema: z.object({
-    title: z.string(),
-    description: z.string().default(""),
-    pubDate: jstDate,
-    updatedDate: z.union([jstNullableDate, z.null()]).optional(),
-    tags: z
-      .array(z.string())
-      .default([])
-      .transform((tags) => [...tags].sort((a, b) => a.localeCompare(b, "ja"))),
-    pinned: z.boolean().default(false),
-    heroImage: z.string().optional(),
-    hidden: z.boolean().default(false),
-    // 書き忘れや null は公開。"true" のような文字列は書き間違いとしてビルドを止める
-    private: z
-      .boolean()
-      .nullish()
-      .transform((value) => value === true),
-  }),
+  schema: z
+    .object({
+      title: z.string(),
+      description: z.string().default(""),
+      pubDate: jstDate,
+      updatedDate: z.union([jstNullableDate, z.null()]).optional(),
+      tags: z
+        .array(z.string())
+        .default([])
+        .transform((tags) =>
+          [...tags].sort((a, b) => a.localeCompare(b, "ja")),
+        ),
+      pinned: z.boolean().default(false),
+      heroImage: z.string().optional(),
+      hidden: z.boolean().default(false),
+      // 書き忘れや null は公開。"true" のような文字列は書き間違いとしてビルドを止める
+      private: z
+        .boolean()
+        .nullish()
+        .transform((value) => value === true),
+    })
+    // 公開前に書いた更新日は更新ではないので、表示、一覧の更新順、RSS のどれでも更新日なしとして扱う
+    .transform((data) =>
+      data.updatedDate != null && data.updatedDate <= data.pubDate
+        ? { ...data, updatedDate: null }
+        : data,
+    ),
 });
 
 export const collections = { blog };
