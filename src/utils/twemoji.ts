@@ -8,7 +8,8 @@ const { version } = createRequire(import.meta.url)(
   "@twemoji/api/package.json",
 ) as { version: string };
 const ASSET_BASE = `https://cdn.jsdelivr.net/gh/jdecked/twemoji@${version}/assets/svg/`;
-const CACHE_DIR = path.resolve(".cache/twemoji", version);
+// Workers Builds がビルドのあいだで残すのは node_modules/.astro (Astro のキャッシュ) なので、その下に置く
+const CACHE_DIR = path.resolve("node_modules/.astro/twemoji-cache", version);
 
 /** テキストに含まれる絵文字の Twemoji のファイル名 (例: "1f600") を、現れた順に返す */
 export const twemojiIconsIn = (text: string) => {
@@ -24,7 +25,7 @@ export const twemojiIconsIn = (text: string) => {
 };
 
 /**
- * 絵文字の SVG を返す。ビルドのたびに取りに行かないよう .cache/twemoji に保存する。
+ * 絵文字の SVG を返す。ビルドのたびに取りに行かないよう CACHE_DIR に保存する。
  * Twemoji にない絵文字 (配布元が 404 を返すもの) は null。
  */
 export const loadTwemojiSvg = async (icon: string) => {

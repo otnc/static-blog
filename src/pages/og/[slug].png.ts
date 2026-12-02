@@ -16,7 +16,8 @@ const TARGET_HEIGHT = 630;
 // 生成済み PNG の永続キャッシュ。
 // キーは「出力に影響する全要素」のハッシュ (タイトル・公開日・サイト名・サムネイル内容・下記レンダリングコードのバージョン)。レンダリング処理 (satori レイアウト/フォント/sharp 設定) を変更したら CACHE_VERSION を上げてキャッシュを無効化すること。
 const CACHE_VERSION = "5";
-const CACHE_DIR = path.resolve(".cache/og");
+// Workers Builds がビルドのあいだで残すのは node_modules/.astro (Astro のキャッシュ) なので、その下に置く
+const CACHE_DIR = path.resolve("node_modules/.astro/og-cache");
 
 // public/thumbnail.png is this background with the logo baked in. Article OG images darken the background, so they start from the logo-free version and draw the logo on top at the same size and position.
 const DEFAULT_BACKGROUND_PATH = path.resolve("src/assets/og-background.png");
