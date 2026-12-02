@@ -6,7 +6,7 @@
 
 - Node.js 24 以上
 - pnpm 12.0.0 以上
-- デプロイ先は GitHub Pages (`.github/workflows/deploy.yml` を同梱)
+- デプロイ先は Cloudflare Workers の静的アセット (`wrangler.jsonc` を同梱)
 
 ```bash
 pnpm install
@@ -50,7 +50,7 @@ export const REPOSITORY_URL = `${GITHUB_URL}/static-blog`;
 
 ## 2. ドメインを設定する
 
-`public/CNAME` には GitHub Pages で使うカスタムドメインを書きます。カスタムドメインを使わないなら削除してください。
+カスタムドメインは Cloudflare のダッシュボードで Worker に設定します (「7. デプロイする」を参照)。
 
 `.env.example` を `.env` にコピーし、`SITE` を `SITE_URL` と同じ URL にします。`remark-link-card` プラグインが、ローカル記事へのリンクの OGP を取得するときに使います。
 
@@ -90,11 +90,14 @@ OGP 画像のサイト名の色は CSS を参照できないので、`src/pages/
 
 ## 7. デプロイする
 
-`main` ブランチに push すると、`.github/workflows/deploy.yml` がビルドして GitHub Pages に公開します。
+Cloudflare Workers Builds で、`main` ブランチに push するたびにビルドして公開します。`wrangler.jsonc` の設定で `dist/` を静的アセットとして配信し、存在しないパスには `404.html` を返します。
 
-1. リポジトリの Settings → Pages → Source を GitHub Actions にする
-2. カスタムドメインを使うなら `public/CNAME` と DNS を設定する
-3. `main` に push する
+1. `wrangler.jsonc` の `name` を自分の Worker 名にする
+2. Cloudflare のダッシュボードの Workers & Pages → Create → Import a repository でこのリポジトリを選ぶ。ビルドコマンドは `pnpm build`、デプロイコマンドは `npx wrangler deploy` にする
+3. カスタムドメインを使うなら、Worker の Settings → Domains & Routes で追加する (ドメインが同じ Cloudflare アカウントにある場合)
+4. `main` に push する
+
+静的アセットは1ファイル 25 MiB までです。大きい動画は `ffmpeg` などで圧縮してから置いてください。
 
 ## 8. サンプル記事を消す
 
