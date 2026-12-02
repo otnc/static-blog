@@ -1,9 +1,9 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 
-// Worker (worker/index.ts) が予約投稿を公開時刻まで隠すために読む一覧。
+// Worker (worker/index.ts) が予約投稿を公開時刻まで隠し、限定公開の記事を検索エンジンから外すために読む一覧。
 // Worker がこのパスへの外からのアクセスを 404 にするので、公開前の記事の情報は外に出ない。
-// ビルドした時点で pubDate が未来の記事だけを載せる。
+// scheduled にはビルドした時点で pubDate が未来の記事だけを載せる。
 export const GET: APIRoute = async () => {
   const buildTime = Date.now();
   const posts = await getCollection("blog");
@@ -25,8 +25,17 @@ export const GET: APIRoute = async () => {
       hidden: post.data.hidden,
     }));
 
+  const unlisted = posts
+    .filter((post) => post.data.hidden)
+    .map((post) => post.id);
+
   return new Response(
-    JSON.stringify({ listedCount: listed.length, tagCounts, scheduled }),
+    JSON.stringify({
+      listedCount: listed.length,
+      tagCounts,
+      scheduled,
+      unlisted,
+    }),
     { headers: { "Content-Type": "application/json; charset=utf-8" } },
   );
 };

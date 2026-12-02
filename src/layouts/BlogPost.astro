@@ -21,6 +21,8 @@ interface Props {
   updatedDate?: Date | null;
   tags?: string[];
   heroImage?: string;
+  /** 限定公開 (hidden) の記事。検索エンジンに載せず、前後の記事へのリンクも出さない */
+  noindex?: boolean;
 }
 
 const {
@@ -31,6 +33,7 @@ const {
   updatedDate,
   tags = [],
   heroImage,
+  noindex = false,
 } = Astro.props;
 
 const ogImage = `/og/${id}.png`;
@@ -43,10 +46,15 @@ const allPosts = sortPosts(
   (await getCollection("blog")).filter((p) => !p.data.hidden),
 );
 
+// 限定公開の記事は allPosts に含まれず currentIndex が -1 になる
 const currentIndex = allPosts.findIndex((p) => p.id === id);
+const isListed = currentIndex !== -1;
 const prevPost =
-  currentIndex < allPosts.length - 1 ? allPosts[currentIndex + 1] : null;
-const nextPost = currentIndex > 0 ? allPosts[currentIndex - 1] : null;
+  isListed && currentIndex < allPosts.length - 1
+    ? allPosts[currentIndex + 1]
+    : null;
+const nextPost =
+  isListed && currentIndex > 0 ? allPosts[currentIndex - 1] : null;
 
 const articleUrl = `${SITE_URL}/article/${id}`;
 
@@ -73,6 +81,7 @@ while ((headingMatch = headingRegex.exec(slotContent)) !== null) {
   description={description}
   image={ogImage}
   article={true}
+  noindex={noindex}
 >
   <Header />
   <AboutSidebar />

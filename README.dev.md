@@ -92,7 +92,7 @@ OGP 画像のサイト名の色は CSS を参照できないので、`src/pages/
 
 GitHub Actions (`.github/workflows/deploy.yml`) で、`main` ブランチに push するたびにビルドして Cloudflare Workers に公開します。ほかのブランチに push すると、本番には出さずにプレビュー版を作ります。プレビューは `<ブランチ名>-<Worker 名>.<サブドメイン>.workers.dev` で開けます。`wrangler.jsonc` の設定で `dist/` を静的アセットとして配信し、存在しないパスには `404.html` を返します。
 
-記事のページ、トップページ、RSS、サイトマップへのリクエストだけは、先に `worker/index.ts` の Worker を通ります。Worker はビルド時に書き出した予約投稿の一覧 (`/scheduled-posts.json`。外からは 404) を読み、リクエストの時刻でまだ公開時刻になっていない記事を隠します。対象のパスは `wrangler.jsonc` の `assets.run_worker_first` で決めています。`wrangler.jsonc` を変えたら `pnpm exec wrangler types worker/worker-configuration.d.ts` で型を作り直してください (`.env` があると Astro 用の変数まで型に入るので、`--env-file` に空のファイルを渡します)。
+記事のページ、トップページ、RSS、サイトマップへのリクエストだけは、先に `worker/index.ts` の Worker を通ります。Worker はビルド時に書き出した予約投稿と限定公開の記事の一覧 (`/scheduled-posts.json`。外からは 404) を読み、リクエストの時刻でまだ公開時刻になっていない記事を隠します。限定公開 (`hidden: true`) の記事は、サイトマップから外し、記事のページ、`.md`/`.mdx` の生ファイル、OG 画像に `X-Robots-Tag: noindex` を付けます。対象のパスは `wrangler.jsonc` の `assets.run_worker_first` で決めています。`wrangler.jsonc` を変えたら `pnpm exec wrangler types worker/worker-configuration.d.ts` で型を作り直してください (`.env` があると Astro 用の変数まで型に入るので、`--env-file` に空のファイルを渡します)。
 
 1. `wrangler.jsonc` の `name` を自分の Worker 名にする
 2. Cloudflare で API トークンを作る。権限は対象のアカウントの「Workers Scripts: 編集」だけでよい

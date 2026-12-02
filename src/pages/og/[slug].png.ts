@@ -123,16 +123,14 @@ async function loadThumbnail(slug: string): Promise<string> {
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const posts = await getCollection("blog");
-  return posts
-    .filter((post) => !post.data.hidden)
-    .map((post) => ({
-      params: { slug: post.id },
-      props: {
-        title: post.data.title,
-        date: jst(post.data.pubDate).format("YYYY/MM/DD"),
-        slug: post.id,
-      },
-    }));
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: {
+      title: post.data.title,
+      date: jst(post.data.pubDate).format("YYYY/MM/DD"),
+      slug: post.id,
+    },
+  }));
 };
 
 export const GET: APIRoute = async ({ props }) => {

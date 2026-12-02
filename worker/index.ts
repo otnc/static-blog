@@ -1,4 +1,5 @@
-// 静的アセット (Astro のビルド結果) の前に立ち、予約投稿を公開時刻まで隠す Worker。
+// 静的アセット (Astro のビルド結果) の前に立ち、予約投稿を公開時刻まで隠し、
+// 限定公開 (hidden) の記事を検索エンジンに載せないようにする Worker。
 // 公開時刻の判定はこの Worker のリクエスト時刻で行うので、閲覧者の端末の時計には左右されない。
 // どのパスでこの Worker が動くかは wrangler.jsonc の assets.run_worker_first で決めている。
 
@@ -18,6 +19,8 @@ type Schedule = {
   tagCounts: Record<string, number>;
   /** ビルドした時点で pubDate が未来だった記事 */
   scheduled: ScheduledPost[];
+  /** 限定公開 (hidden) の記事の slug */
+  unlisted: string[];
 };
 
 const SCHEDULE_PATH = "/scheduled-posts.json";
@@ -59,6 +62,13 @@ const fetchForRewrite = (request: Request, env: Env) => {
   headers.delete("If-None-Match");
   headers.delete("If-Modified-Since");
   return env.ASSETS.fetch(new Request(request, { headers }));
+};
+
+// 記事の HTML には robots の meta があるが、.md/.mdx の生ファイルや OG 画像にはないのでヘッダーで伝える
+const withNoindex = (response: Response) => {
+  const tagged = new Response(response.body, response);
+  tagged.headers.set("X-Robots-Tag", "noindex");
+  return tagged;
 };
 
 const withoutValidators = (response: Response) => {
@@ -149,7 +159,7 @@ const hideFromArticleNav = (response: Response, hiddenSlugs: Set<string>) =>
   );
 
 /**
- * RSS の <item> やサイトマップの <url> のうち、予約投稿の URL を含む要素を取り除く。
+ * RSS の <item> やサイトマップの <url> のうち、指定した記事の URL を含む要素を取り除く。
  * どちらもビルドで作る小さなファイルなので、全体を読み込んでから書き換える。
  */
 const removeXmlEntries = async (
@@ -179,11 +189,24 @@ export default {
     const schedule = await loadSchedule(request, env);
     const now = Date.now();
     const unpublished = schedule.scheduled.filter((post) => post.pubDate > now);
-    if (unpublished.length === 0) return env.ASSETS.fetch(request);
-
     const hiddenSlugs = new Set(unpublished.map((post) => post.slug));
+    const unlistedSlugs = new Set(schedule.unlisted);
     const slug = articleSlugOf(pathname);
     if (slug !== null && hiddenSlugs.has(slug)) return notFound(request, env);
+    if (slug !== null && unlistedSlugs.has(slug)) {
+      return withNoindex(await env.ASSETS.fetch(request));
+    }
+
+    if (pathname.startsWith("/sitemap-")) {
+      const excluded = new Set([...hiddenSlugs, ...unlistedSlugs]);
+      if (excluded.size === 0) return env.ASSETS.fetch(request);
+      const response = await fetchForRewrite(request, env);
+      return response.ok
+        ? removeXmlEntries(response, "url", excluded)
+        : response;
+    }
+
+    if (unpublished.length === 0) return env.ASSETS.fetch(request);
 
     const response = await fetchForRewrite(request, env);
     // 転送 (末尾スラッシュの付け足しなど) や 404 はそのまま返す
@@ -197,9 +220,6 @@ export default {
     }
     if (FEED_PATHS.has(pathname)) {
       return removeXmlEntries(response, "item", hiddenSlugs);
-    }
-    if (pathname.startsWith("/sitemap-")) {
-      return removeXmlEntries(response, "url", hiddenSlugs);
     }
     return response;
   },
