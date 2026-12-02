@@ -1,0 +1,67 @@
+name: Deploy to Cloudflare Workers
+
+# main への push は本番にデプロイし、ほかのブランチへの push はプレビュー版を作る。
+# プレビューは <ブランチ名>-static-blog.<サブドメイン>.workers.dev で開ける (本番の workers.dev は無効)。
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          run_install: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # OG 画像の永続キャッシュ。記事のタイトル・日付・サムネイルが変わらなければ
+      # satori と sharp での再生成を飛ばす。キャッシュのファイル名は内容のハッシュなので、
+      # このキーは前回分を引き継ぐためのもの
+      - name: Cache OG images
+        uses: actions/cache@v4
+        with:
+          path: .cache/og
+          key: ${{ runner.os }}-og-${{ hashFiles('src/content/blog/**', 'public/files/**/_thumbnail.*', 'public/thumbnail.png') }}
+          restore-keys: |
+            ${{ runner.os }}-og-
+
+      - name: Build
+        run: pnpm run build
+
+      - name: Deploy to production
+        if: github.ref == 'refs/heads/main'
+        run: pnpm exec wrangler deploy
+
+      # プレビューの別名は小文字・数字・ハイフンだけで、Worker 名と合わせて 63 文字以内
+      - name: Upload preview version
+        if: github.ref != 'refs/heads/main'
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          alias=$(printf '%s' "$BRANCH" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+//; s/-+$//' | cut -c1-51 | sed -E 's/-+$//')
+          case "$alias" in [a-z]*) ;; *) alias="b-$alias" ;; esac
+          pnpm exec wrangler versions upload --preview-alias "$alias"
