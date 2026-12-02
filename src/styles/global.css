@@ -384,6 +384,16 @@ img {
 [data-theme="dark"] .article-content img {
   outline-color: rgba(255, 255, 255, 0.1);
 }
+/* ビルド時に絵文字を置き換えた Twemoji の画像 (src/integrations/twemoji.ts)。上の img の指定を打ち消して文字と同じ大きさで並べる */
+img.emoji {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  max-height: none;
+  margin: 0 0.05em 0 0.1em;
+  vertical-align: -0.1em;
+  outline: none;
+}
 
 /* ===== Details / Summary ===== */
 details {

@@ -5,6 +5,7 @@ import sharp from "sharp";
 import { SITE_TITLE } from "../../consts";
 import { findCustomThumbnailPath } from "../../utils/thumbnail";
 import { jst } from "../../utils/jst";
+import { loadTwemojiSvg, twemojiIconsIn } from "../../utils/twemoji";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -15,7 +16,8 @@ const TARGET_HEIGHT = 630;
 // 生成済み PNG の永続キャッシュ。
 // キーは「出力に影響する全要素」のハッシュ (タイトル・公開日・サイト名・サムネイル内容・下記レンダリングコードのバージョン)。レンダリング処理 (satori レイアウト/フォント/sharp 設定) を変更したら CACHE_VERSION を上げてキャッシュを無効化すること。
 const CACHE_VERSION = "5";
-const CACHE_DIR = path.resolve(".cache/og");
+// Workers Builds がビルドのあいだで残すのは node_modules/.astro (Astro のキャッシュ) なので、その下に置く
+const CACHE_DIR = path.resolve("node_modules/.astro/og-cache");
 
 // public/thumbnail.png is this background with the logo baked in. Article OG images darken the background, so they start from the logo-free version and draw the logo on top at the same size and position.
 const DEFAULT_BACKGROUND_PATH = path.resolve("src/assets/og-background.png");
@@ -123,16 +125,14 @@ async function loadThumbnail(slug: string): Promise<string> {
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const posts = await getCollection("blog");
-  return posts
-    .filter((post) => !post.data.hidden)
-    .map((post) => ({
-      params: { slug: post.id },
-      props: {
-        title: post.data.title,
-        date: jst(post.data.pubDate).format("YYYY/MM/DD"),
-        slug: post.id,
-      },
-    }));
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: {
+      title: post.data.title,
+      date: jst(post.data.pubDate).format("YYYY/MM/DD"),
+      slug: post.id,
+    },
+  }));
 };
 
 export const GET: APIRoute = async ({ props }) => {
@@ -306,6 +306,15 @@ export const GET: APIRoute = async ({ props }) => {
           style: "normal",
         },
       ],
+      // タイトルの絵文字はフォントにないので、記事のページと同じ Twemoji の画像で描く
+      loadAdditionalAsset: async (code, segment) => {
+        if (code !== "emoji") return [];
+        const [icon] = twemojiIconsIn(segment);
+        const svg = icon === undefined ? null : await loadTwemojiSvg(icon);
+        return svg === null
+          ? []
+          : `data:image/svg+xml;base64,${svg.toString("base64")}`;
+      },
     },
   );
 

@@ -1,5 +1,5 @@
 import { defineCollection } from "astro:content";
-import { glob } from "astro/loaders";
+import { glob, type Loader } from "astro/loaders";
 import { z } from "astro/zod";
 import { dayjs } from "./utils/jst";
 
@@ -38,8 +38,22 @@ const jstDate = z.preprocess(toJstDate, z.date());
 /** nullable 版 (updatedDate 用) */
 const jstNullableDate = z.preprocess(toJstDate, z.date().nullable());
 
+// private: true の記事は本番ビルドのコレクションから外し、ページ、OGP 画像、RSS、サイトマップを作らない。
+// 開発サーバーでは書きながらプレビューできるように残す
+const withoutPrivateInProduction = (loader: Loader): Loader => ({
+  ...loader,
+  load: async (context) => {
+    await loader.load(context);
+    if (!import.meta.env.PROD) return;
+    for (const [id, entry] of context.store.entries())
+      if (entry.data.private === true) context.store.delete(id);
+  },
+});
+
 const blog = defineCollection({
-  loader: glob({ base: "./src/content/blog", pattern: "**/*.{md,mdx}" }),
+  loader: withoutPrivateInProduction(
+    glob({ base: "./src/content/blog", pattern: "**/*.{md,mdx}" }),
+  ),
   schema: z.object({
     title: z.string(),
     description: z.string().default(""),
@@ -52,6 +66,11 @@ const blog = defineCollection({
     pinned: z.boolean().default(false),
     heroImage: z.string().optional(),
     hidden: z.boolean().default(false),
+    // 書き忘れや null は公開。"true" のような文字列は書き間違いとしてビルドを止める
+    private: z
+      .boolean()
+      .nullish()
+      .transform((value) => value === true),
   }),
 });
 

@@ -90,17 +90,16 @@ OGP 画像のサイト名の色は CSS を参照できないので、`src/pages/
 
 ## 7. デプロイする
 
-GitHub Actions (`.github/workflows/deploy.yml`) で、`main` ブランチに push するたびにビルドして Cloudflare Workers に公開します。ほかのブランチに push すると、本番には出さずにプレビュー版を作ります。プレビューは `<ブランチ名>-<Worker 名>.<サブドメイン>.workers.dev` で開けます。`wrangler.jsonc` の設定で `dist/` を静的アセットとして配信し、存在しないパスには `404.html` を返します。
+Cloudflare の Workers Builds (GitHub 連携) で、`main` ブランチに push するたびにビルドして Cloudflare Workers に公開します。ほかのブランチに push すると、本番には出さずにプレビューを作り、PR にプレビューの URL をコメントします。OG 画像と Twemoji の SVG は `node_modules/.astro/` の下にキャッシュするので、Workers Builds のビルドキャッシュを有効にしておくと次のビルドが速くなります。`wrangler.jsonc` の設定で `dist/` を静的アセットとして配信し、存在しないパスには `404.html` を返します。
 
-記事のページ、トップページ、RSS、サイトマップへのリクエストだけは、先に `worker/index.ts` の Worker を通ります。Worker はビルド時に書き出した予約投稿の一覧 (`/scheduled-posts.json`。外からは 404) を読み、リクエストの時刻でまだ公開時刻になっていない記事を隠します。対象のパスは `wrangler.jsonc` の `assets.run_worker_first` で決めています。`wrangler.jsonc` を変えたら `pnpm exec wrangler types worker/worker-configuration.d.ts` で型を作り直してください (`.env` があると Astro 用の変数まで型に入るので、`--env-file` に空のファイルを渡します)。
+記事のページ、トップページ、RSS、サイトマップへのリクエストだけは、先に `worker/` の Worker (Hono) を通ります。Worker はビルド時に書き出した記事の一覧 (`/posts.json`。外からは 404) を読み、リクエストの時刻でまだ公開時刻になっていない記事を隠します。RSS (`/rss.xml`、`/rss`、`/feed`) はビルドでは作らず、Worker がリクエストごとに [hono-feed](https://github.com/otnc/hono-feed) で作ります。そのため `pnpm dev` では RSS を開けません。確かめるときは `pnpm run build` のあと `pnpm exec wrangler dev` を使います。限定公開 (`hidden: true`) の記事は、サイトマップから外し、記事のページ、`.md`/`.mdx` の生ファイル、OG 画像に `X-Robots-Tag: noindex` を付けます。対象のパスは `wrangler.jsonc` の `assets.run_worker_first` で決めています。`wrangler.jsonc` を変えたら `pnpm exec wrangler types worker/worker-configuration.d.ts` で型を作り直してください (`.env` があると Astro 用の変数まで型に入るので、`--env-file` に空のファイルを渡します)。
 
 1. `wrangler.jsonc` の `name` を自分の Worker 名にする
-2. Cloudflare で API トークンを作る。権限は対象のアカウントの「Workers Scripts: 編集」だけでよい
-3. GitHub のリポジトリの Settings → Secrets and variables → Actions で、シークレット `CLOUDFLARE_API_TOKEN` にトークンを、変数 `CLOUDFLARE_ACCOUNT_ID` にアカウント ID を登録する
-4. `main` に push する (初回は Worker がここで作られる)
-5. カスタムドメインを使うなら、Worker の Settings → Domains & Routes で追加する (ドメインが同じ Cloudflare アカウントにある場合)。`wrangler.jsonc` は本番の `workers.dev` の URL を無効にしているので (`workers_dev: false`)、カスタムドメインを使わないなら `true` にする
+2. Cloudflare のダッシュボードの Workers & Pages で、GitHub のリポジトリをつないで Worker を作る。ビルドコマンドは `pnpm run build`、デプロイコマンドは `npx wrangler deploy`。プライベートリポジトリでも、Cloudflare の GitHub App にアクセスを許可すれば使える
+3. Worker の Settings → Build で、ほかのブランチのビルド (プレビュー) とビルドキャッシュを有効にする
+4. カスタムドメインを使うなら、Worker の Settings → Domains & Routes で追加する (ドメインが同じ Cloudflare アカウントにある場合)。`wrangler.jsonc` は本番の `workers.dev` の URL を無効にしているので (`workers_dev: false`)、カスタムドメインを使わないなら `true` にする
 
-静的アセットは1ファイル 25 MiB までです。大きい動画は `ffmpeg` などで圧縮してから置いてください。
+静的アセットは1ファイル 25 MiB までです。超えたファイルは `pnpm comp` で上限内に圧縮できます (画像は sharp、動画は `ffmpeg`)。
 
 ## 8. サンプル記事を消す
 

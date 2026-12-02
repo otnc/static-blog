@@ -1,0 +1,43 @@
+# Workers の静的アセットは拡張子から Content-Type を決めるが、charset を付けない。
+# charset がないと Safari などが UTF-8 と判定せず日本語が文字化けすることがあるので、テキストのファイルには明示する。
+# ここのルールは Worker を通さずに配信するパスにだけ効く。run_worker_first のパスは worker/charset.ts で付ける
+
+/about/*
+  Content-Type: text/html; charset=utf-8
+
+/tag/*
+  Content-Type: text/html; charset=utf-8
+
+/*.js
+  Content-Type: text/javascript; charset=utf-8
+
+/*.css
+  Content-Type: text/css; charset=utf-8
+
+/*.svg
+  Content-Type: image/svg+xml; charset=utf-8
+
+/*.txt
+  Content-Type: text/plain; charset=utf-8
+
+/*.csv
+  Content-Type: text/csv; charset=utf-8
+
+/*.json
+  Content-Type: application/json; charset=utf-8
+
+/*.xml
+  Content-Type: application/xml; charset=utf-8
+
+/*.md
+  Content-Type: text/plain; charset=utf-8
+
+/*.mdx
+  Content-Type: text/plain; charset=utf-8
+
+# 拡張子のないファイルは Content-Type が付かない
+/418
+  Content-Type: text/plain; charset=utf-8
+
+/teapot
+  Content-Type: text/plain; charset=utf-8

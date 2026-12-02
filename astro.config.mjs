@@ -22,6 +22,7 @@ import rehypeUnderline from "./src/plugins/rehype-underline.mjs";
 import rehypeMedia from "./src/plugins/rehype-media.mjs";
 import rehypeExternalLinks from "./src/plugins/rehype-external-links.mjs";
 import { SITE_URL } from "./src/consts.ts";
+import { twemojiIntegration } from "./src/integrations/twemoji.ts";
 
 export default defineConfig({
   site: SITE_URL,
@@ -31,6 +32,7 @@ export default defineConfig({
   },
   integrations: [
     mdx(),
+    twemojiIntegration(),
     // /tag/<タグ> は ?tags= への転送ページなので載せない
     sitemap({ filter: (page) => !new URL(page).pathname.startsWith("/tag/") }),
     icon({
