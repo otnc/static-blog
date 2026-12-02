@@ -30,4 +30,7 @@
     "enabled": true,
     "traces": { "enabled": true },
   },
+  // ブランチのビルドは `wrangler preview` でデプロイするため、このブロックが必要。
+  // Worker は ASSETS 以外の binding を使わないので空でよい
+  "previews": {},
 }
