@@ -10,7 +10,7 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    // 予約投稿を公開前に隠すため、記事や一覧に関わるパスだけ Worker を通す。
+    // 予約投稿を公開前に隠し、RSS を作るため、記事や一覧に関わるパスだけ Worker を通す。
     // 画像や動画などほかの静的アセットは Worker を通さずに配信する (リクエスト数に数えられない)
     "run_worker_first": [
       "/",
@@ -23,7 +23,7 @@
       "/rss",
       "/feed",
       "/sitemap-*",
-      "/scheduled-posts.json",
+      "/posts.json",
     ],
   },
   "observability": {
