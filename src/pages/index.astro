@@ -49,6 +49,7 @@ const tags = [...tagCounts.keys()]
     <ul class="article-list" id="article-list">
       {allPosts.map((post) => (
         <li
+          data-slug={post.id}
           data-title={post.data.title.toLowerCase()}
           data-tags={post.data.tags.join(",").toLowerCase()}
           data-date={post.data.pubDate.getTime()}

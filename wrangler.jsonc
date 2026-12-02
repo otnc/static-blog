@@ -1,9 +1,30 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "static-blog",
+  "main": "./worker/index.ts",
   "compatibility_date": "2026-12-02",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
+    // 予約投稿を公開前に隠すため、記事や一覧に関わるパスだけ Worker を通す。
+    // 画像や動画などほかの静的アセットは Worker を通さずに配信する (リクエスト数に数えられない)
+    "run_worker_first": [
+      "/",
+      "/index.html",
+      "/article/*",
+      "/b/*",
+      "/blog/*",
+      "/og/*",
+      "/rss.xml",
+      "/rss",
+      "/feed",
+      "/sitemap-*",
+      "/scheduled-posts.json",
+    ],
+  },
+  "observability": {
+    "enabled": true,
+    "traces": { "enabled": true },
   },
 }

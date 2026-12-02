@@ -26,3 +26,6 @@ pnpm-debug.log*
 # jetbrains setting folder
 .private/
 .idea/
+
+# wrangler dev の作業ファイル
+.wrangler/

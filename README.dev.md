@@ -92,6 +92,8 @@ OGP 画像のサイト名の色は CSS を参照できないので、`src/pages/
 
 Cloudflare Workers Builds で、`main` ブランチに push するたびにビルドして公開します。`wrangler.jsonc` の設定で `dist/` を静的アセットとして配信し、存在しないパスには `404.html` を返します。
 
+記事のページ、トップページ、RSS、サイトマップへのリクエストだけは、先に `worker/index.ts` の Worker を通ります。Worker はビルド時に書き出した予約投稿の一覧 (`/scheduled-posts.json`。外からは 404) を読み、リクエストの時刻でまだ公開時刻になっていない記事を隠します。対象のパスは `wrangler.jsonc` の `assets.run_worker_first` で決めています。`wrangler.jsonc` を変えたら `pnpm exec wrangler types worker/worker-configuration.d.ts` で型を作り直してください (`.env` があると Astro 用の変数まで型に入るので、`--env-file` に空のファイルを渡します)。
+
 1. `wrangler.jsonc` の `name` を自分の Worker 名にする
 2. Cloudflare のダッシュボードの Workers & Pages → Create → Import a repository でこのリポジトリを選ぶ。ビルドコマンドは `pnpm build`、デプロイコマンドは `npx wrangler deploy` にする
 3. カスタムドメインを使うなら、Worker の Settings → Domains & Routes で追加する (ドメインが同じ Cloudflare アカウントにある場合)

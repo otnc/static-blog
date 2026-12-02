@@ -65,6 +65,7 @@
     "prettier": "^3.10.1",
     "prettier-plugin-astro": "^1.1.2",
     "pug": "^3.0.4",
-    "wanakana": "^5.3.1"
+    "wanakana": "^5.3.1",
+    "wrangler": "^4.169.1"
   }
 }
