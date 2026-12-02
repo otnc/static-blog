@@ -96,6 +96,8 @@ GitHub と同じ書き方です。中では太字、斜体、リンク、コー�
 
 `:ショートコード:` が絵文字になります (`:sunny:`、`:+1:`、`:tada:` など)。使えるショートコードは [emoji cheat sheet](https://github.com/ikatyang/emoji-cheat-sheet/blob/master/README.md) にあります。
 
+本番のサイトでは、絵文字を [Twemoji](https://github.com/jdecked/twemoji) の画像で表示します。ショートコードで書いた絵文字も、直接入力した絵文字も同じです。コードブロックとインラインコードの中は文字のまま残ります。OGP 画像のタイトルの絵文字も Twemoji で描きます。開発サーバー (`pnpm dev`) では OS の絵文字のまま表示されます。
+
 ### 数式 (KaTeX)
 
 ```md

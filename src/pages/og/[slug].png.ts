@@ -5,6 +5,7 @@ import sharp from "sharp";
 import { SITE_TITLE } from "../../consts";
 import { findCustomThumbnailPath } from "../../utils/thumbnail";
 import { jst } from "../../utils/jst";
+import { loadTwemojiSvg, twemojiIconsIn } from "../../utils/twemoji";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -304,6 +305,15 @@ export const GET: APIRoute = async ({ props }) => {
           style: "normal",
         },
       ],
+      // タイトルの絵文字はフォントにないので、記事のページと同じ Twemoji の画像で描く
+      loadAdditionalAsset: async (code, segment) => {
+        if (code !== "emoji") return [];
+        const [icon] = twemojiIconsIn(segment);
+        const svg = icon === undefined ? null : await loadTwemojiSvg(icon);
+        return svg === null
+          ? []
+          : `data:image/svg+xml;base64,${svg.toString("base64")}`;
+      },
     },
   );
 

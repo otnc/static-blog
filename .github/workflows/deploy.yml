@@ -49,6 +49,15 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-og-
 
+      # ビルドで取ってきた Twemoji の SVG。フォルダ名が @twemoji/api のバージョンなので、更新しても古いものは使わない
+      - name: Cache Twemoji
+        uses: actions/cache@v4
+        with:
+          path: .cache/twemoji
+          key: ${{ runner.os }}-twemoji-${{ hashFiles('src/content/blog/**') }}
+          restore-keys: |
+            ${{ runner.os }}-twemoji-
+
       - name: Build
         run: pnpm run build
 
