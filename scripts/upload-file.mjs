@@ -9,11 +9,7 @@ import sharp from "sharp";
 import pug from "pug";
 import kuromoji from "kuromoji";
 import { toRomaji } from "wanakana";
-import {
-  compressUpload,
-  compressPng,
-  recompress,
-} from "./lib/compress-image.mjs";
+import { compressUpload, compressPng } from "./lib/compress-image.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -381,8 +377,7 @@ async function processImage(buffer, originalExt) {
   if (HEIC_EXTS.includes(lowerExt) || isHeic(buffer)) {
     const heicConvert = (await import("heic-convert")).default;
     const png = Buffer.from(await heicConvert({ buffer, format: "PNG" }));
-    const compressed = await recompress(png, ".png");
-    return { buffer: compressed ?? png, ext: ".png" };
+    return { buffer: await compressPng(png), ext: ".png" };
   }
   if (lowerExt === ".svg") {
     return { buffer, ext: ".svg" };

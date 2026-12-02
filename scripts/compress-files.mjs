@@ -4,7 +4,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { execSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { recompress } from "./lib/compress-image.mjs";
+import { shrinkImageToFit } from "./lib/compress-image.mjs";
+import { VIDEO_EXTS, shrinkVideoToFit } from "./lib/compress-video.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -33,8 +34,7 @@ function resolveArticleId(args) {
     throw new Error(
       "記事IDが指定されておらず、現在のブランチも 'article/<id>' 形式ではありません。\n" +
         "  使い方: pnpm comp <id>  または  article/<id> ブランチに切り替えてください。\n" +
-        "          すべての記事を一括圧縮するには pnpm comp:all を実行してください。\n" +
-        "          より強い圧縮には pnpm force-comp / pnpm force-comp:all を使えます。",
+        "          すべての記事をまとめて確認するには pnpm comp:all を実行してください。",
     );
   }
   return branchId;
@@ -57,59 +57,20 @@ function walkFiles(dir) {
   return results;
 }
 
-async function compressFile(filePath, mode) {
+// Workers の静的アセットは1ファイル 25 MiB まで (https://developers.cloudflare.com/workers/static-assets/#limits)
+const MAX_ASSET_BYTES = 25 * 1024 * 1024;
+
+async function shrinkToFit(filePath, log) {
   const ext = path.extname(filePath).toLowerCase();
-  const buf = fs.readFileSync(filePath);
-  const originalSize = buf.length;
-
-  // 拡張子を保持したまま再圧縮する (PNG / JPEG / 静止 WebP)。
-  // force ほど画質を落とし、大きい画像はより小さく縮小する。
-  // 対象外の形式 / 縮まない場合は null (スキップ)。
-  const outBuf = await recompress(buf, ext, mode);
-  if (!outBuf) return null;
-
-  fs.writeFileSync(filePath, outBuf);
-  return {
-    originalSize,
-    newSize: outBuf.length,
-    saved: originalSize - outBuf.length,
-  };
-}
-
-async function compressDir(targetDir, baseDir, mode) {
-  const allFiles = walkFiles(targetDir);
-  let totalOriginal = 0;
-  let totalNew = 0;
-  let compressedCount = 0;
-  let skippedCount = 0;
-
-  for (const filePath of allFiles) {
-    const relPath = path.relative(baseDir, filePath).replace(/\\/g, "/");
-    const result = await compressFile(filePath, mode);
-    if (result) {
-      const pct = ((result.saved / result.originalSize) * 100).toFixed(1);
-      console.log(
-        `  ✓ ${relPath}  ${formatSize(result.originalSize)} → ${formatSize(result.newSize)} (-${pct}%)`,
-      );
-      totalOriginal += result.originalSize;
-      totalNew += result.newSize;
-      compressedCount++;
-    } else {
-      const size = fs.statSync(filePath).size;
-      totalOriginal += size;
-      totalNew += size;
-      skippedCount++;
-    }
+  if (VIDEO_EXTS.includes(ext)) {
+    return shrinkVideoToFit(filePath, MAX_ASSET_BYTES, log);
   }
-
-  return { totalOriginal, totalNew, compressedCount, skippedCount };
+  return shrinkImageToFit(fs.readFileSync(filePath), ext, MAX_ASSET_BYTES);
 }
 
 async function main() {
   const args = process.argv.slice(2);
   const all = args.includes("--all") || args.includes("-a");
-  const force = args.includes("--force") || args.includes("-f");
-  const mode = force ? "force" : "normal";
 
   let targetDir;
   if (all) {
@@ -124,9 +85,7 @@ async function main() {
     );
   }
   console.log(
-    force
-      ? `[モード] 強圧縮 (force) — 画質を大きく落とし長辺 1440px まで縮小します`
-      : `[モード] 標準 — 画質を落としつつ長辺 2048px まで縮小します`,
+    `[基準]   25 MiB (Workers の1ファイルの上限) を超えるファイルだけ圧縮します`,
   );
 
   if (!fs.existsSync(targetDir)) {
@@ -135,20 +94,42 @@ async function main() {
   }
   console.log("");
 
-  const { totalOriginal, totalNew, compressedCount, skippedCount } =
-    await compressDir(targetDir, all ? publicFilesDir : targetDir, mode);
+  const baseDir = all ? publicFilesDir : targetDir;
+  const oversized = walkFiles(targetDir).filter(
+    (filePath) => fs.statSync(filePath).size > MAX_ASSET_BYTES,
+  );
+  let compressedCount = 0;
+  const failures = [];
+  for (const filePath of oversized) {
+    const relPath = path.relative(baseDir, filePath).replace(/\\/g, "/");
+    const originalSize = fs.statSync(filePath).size;
+    console.log(`  ${relPath}  ${formatSize(originalSize)}`);
+    const result = await shrinkToFit(filePath, (message) =>
+      console.log(`    ${message}`),
+    );
+    if ("error" in result) {
+      console.log(`    ✗ ${result.error}`);
+      failures.push(relPath);
+      continue;
+    }
+    fs.writeFileSync(filePath, result.buffer);
+    console.log(`    ✓ ${formatSize(result.buffer.length)} に圧縮しました`);
+    compressedCount++;
+  }
 
   console.log("");
-  console.log(`完了: ${compressedCount} 件圧縮, ${skippedCount} 件スキップ`);
-  if (compressedCount > 0) {
-    const totalSaved = totalOriginal - totalNew;
-    const pct = ((totalSaved / totalOriginal) * 100).toFixed(1);
-    console.log(`合計削減: ${formatSize(totalSaved)} (-${pct}%)`);
+  if (oversized.length === 0) {
+    console.log("上限を超えるファイルはありません。何も変更していません");
+    return;
   }
-  // 圧縮後の総量 (スキップ分も含むディレクトリ全体のサイズ)。
-  console.log(
-    `圧縮後の総量: ${formatSize(totalNew)} (圧縮前 ${formatSize(totalOriginal)})`,
-  );
+  console.log(`完了: ${compressedCount} 件圧縮, ${failures.length} 件失敗`);
+  if (failures.length > 0) {
+    console.error(
+      "上限を超えたままのファイルがあります。このままではデプロイできないので、手で圧縮するか分割してください:",
+    );
+    for (const relPath of failures) console.error(`  ${relPath}`);
+    process.exitCode = 1;
+  }
 }
 
 main().catch((err) => {

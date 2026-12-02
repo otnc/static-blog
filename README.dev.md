@@ -100,7 +100,7 @@ GitHub Actions (`.github/workflows/deploy.yml`) で、`main` ブランチに pus
 4. `main` に push する (初回は Worker がここで作られる)
 5. カスタムドメインを使うなら、Worker の Settings → Domains & Routes で追加する (ドメインが同じ Cloudflare アカウントにある場合)。`wrangler.jsonc` は本番の `workers.dev` の URL を無効にしているので (`workers_dev: false`)、カスタムドメインを使わないなら `true` にする
 
-静的アセットは1ファイル 25 MiB までです。大きい動画は `ffmpeg` などで圧縮してから置いてください。
+静的アセットは1ファイル 25 MiB までです。超えたファイルは `pnpm comp` で上限内に圧縮できます (画像は sharp、動画は `ffmpeg`)。
 
 ## 8. サンプル記事を消す
 
