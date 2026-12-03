@@ -93,6 +93,7 @@ while ((headingMatch = headingRegex.exec(slotContent)) !== null) {
         <div class="article-meta">
           <span class="meta-item">
             <iconify-icon
+              noobserver
               icon="material-symbols:calendar-today-outline"
               width="14"
               height="14"
@@ -103,6 +104,7 @@ while ((headingMatch = headingRegex.exec(slotContent)) !== null) {
           {updatedDate && (
             <span class="meta-item">
               <iconify-icon
+                noobserver
                 icon="material-symbols:update"
                 width="14"
                 height="14"
@@ -113,6 +115,7 @@ while ((headingMatch = headingRegex.exec(slotContent)) !== null) {
           )}
           <span class="meta-item reading-time">
             <iconify-icon
+              noobserver
               icon="material-symbols:schedule-outline"
               width="14"
               height="14"
@@ -267,7 +270,7 @@ while ((headingMatch = headingRegex.exec(slotContent)) !== null) {
         btn.className = "code-copy-btn";
         btn.setAttribute("aria-label", "コードをコピー");
         btn.innerHTML =
-          '<iconify-icon icon="material-symbols:content-copy-outline" width="14" height="14"></iconify-icon> Copy';
+          '<iconify-icon noobserver icon="material-symbols:content-copy-outline" width="14" height="14"></iconify-icon> Copy';
         btn.addEventListener("click", async () => {
           const code =
             pre.querySelector("code")?.textContent || pre.textContent || "";
@@ -284,11 +287,11 @@ while ((headingMatch = headingRegex.exec(slotContent)) !== null) {
             document.body.removeChild(ta);
           }
           btn.innerHTML =
-            '<iconify-icon icon="material-symbols:check" width="14" height="14"></iconify-icon> Copied!';
+            '<iconify-icon noobserver icon="material-symbols:check" width="14" height="14"></iconify-icon> Copied!';
           btn.classList.add("copied");
           setTimeout(() => {
             btn.innerHTML =
-              '<iconify-icon icon="material-symbols:content-copy-outline" width="14" height="14"></iconify-icon> Copy';
+              '<iconify-icon noobserver icon="material-symbols:content-copy-outline" width="14" height="14"></iconify-icon> Copy';
             btn.classList.remove("copied");
           }, 2000);
         });
@@ -455,7 +458,7 @@ while ((headingMatch = headingRegex.exec(slotContent)) !== null) {
           btn.className = `pdf-nav ${cls}`;
           btn.setAttribute("aria-label", label);
           btn.title = label;
-          btn.innerHTML = `<iconify-icon icon="${icon}" width="20" height="20" aria-hidden="true"></iconify-icon>`;
+          btn.innerHTML = `<iconify-icon noobserver icon="${icon}" width="20" height="20" aria-hidden="true"></iconify-icon>`;
           root.appendChild(btn);
           return btn;
         }

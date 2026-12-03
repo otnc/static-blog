@@ -116,6 +116,7 @@ function iconifyIcon(icon, size = "20") {
     type: "element",
     tagName: "iconify-icon",
     properties: {
+      noobserver: true,
       icon,
       width: size,
       height: size,

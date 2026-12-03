@@ -9,6 +9,7 @@ import {
 import "@webtui/css/utils/box.css";
 import "../styles/global.css";
 import "katex/dist/katex.min.css";
+import { iconifyPreload } from "../utils/icon-preload";
 
 interface Props {
   title?: string;
@@ -80,7 +81,14 @@ const pageTitle = title === SITE_TITLE ? title : `${title} | ${SITE_TITLE}`;
       rel="stylesheet"
     />
 
-    <!-- Iconify -->
+    {/*
+      Iconify: IconifyPreload は iconify-icon の読み込みより前に置く。
+      <iconify-icon> には必ず noobserver を付ける。付けないと画面外に出たアイコンの SVG が消えて幅が 0 になり、スクロールのたびに周りのレイアウトがずれる
+      */}
+    <script
+      is:inline
+      set:html={`window.IconifyPreload=${JSON.stringify(iconifyPreload).replaceAll("<", "\\u003c")};`}
+    ></script>
     <script
       src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"
       is:inline
@@ -110,6 +118,7 @@ const pageTitle = title === SITE_TITLE ? title : `${title} | ${SITE_TITLE}`;
         aria-expanded="false"
       >
         <iconify-icon
+          noobserver
           icon="material-symbols:format-list-bulleted"
           width="20"
           height="20"
@@ -122,6 +131,7 @@ const pageTitle = title === SITE_TITLE ? title : `${title} | ${SITE_TITLE}`;
         title="ページトップへ"
       >
         <iconify-icon
+          noobserver
           icon="material-symbols:arrow-upward"
           width="20"
           height="20"
@@ -134,6 +144,7 @@ const pageTitle = title === SITE_TITLE ? title : `${title} | ${SITE_TITLE}`;
         title="ページボトムへ"
       >
         <iconify-icon
+          noobserver
           icon="material-symbols:arrow-downward"
           width="20"
           height="20"

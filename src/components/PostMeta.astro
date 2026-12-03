@@ -12,6 +12,7 @@ const { pubDate, updatedDate } = Astro.props;
 <div class="card-meta">
   <span class="meta-item">
     <iconify-icon
+      noobserver
       icon="material-symbols:calendar-today-outline"
       width="13"
       height="13"
@@ -22,6 +23,7 @@ const { pubDate, updatedDate } = Astro.props;
   {updatedDate && (
     <span class="meta-item">
       <iconify-icon
+        noobserver
         icon="material-symbols:update"
         width="13"
         height="13"

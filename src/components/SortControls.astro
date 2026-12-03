@@ -1,9 +1,13 @@
 ---
 const options = [
-  { key: "date-desc", icon: "arrow-downward", label: "新しい順" },
-  { key: "date-asc", icon: "arrow-upward", label: "古い順" },
-  { key: "updated", icon: "update", label: "更新日順" },
-  { key: "title", icon: "sort-by-alpha", label: "名前順" },
+  {
+    key: "date-desc",
+    icon: "material-symbols:arrow-downward",
+    label: "新しい順",
+  },
+  { key: "date-asc", icon: "material-symbols:arrow-upward", label: "古い順" },
+  { key: "updated", icon: "material-symbols:update", label: "更新日順" },
+  { key: "title", icon: "material-symbols:sort-by-alpha", label: "名前順" },
 ];
 ---
 
@@ -11,7 +15,8 @@ const options = [
   {options.map(({ key, icon, label }, i) => (
     <button class:list={["sort-btn", { active: i === 0 }]} data-sort={key}>
       <iconify-icon
-        icon={`material-symbols:${icon}`}
+        noobserver
+        icon={icon}
         width="13"
         height="13"
         aria-hidden="true"

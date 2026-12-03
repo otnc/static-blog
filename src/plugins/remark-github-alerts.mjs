@@ -6,27 +6,27 @@ import { visit } from "unist-util-visit";
 
 const ALERT_TYPES = {
   NOTE: {
-    icon: '<iconify-icon icon="material-symbols:info-outline" width="16" height="16" aria-hidden="true"></iconify-icon>',
+    icon: '<iconify-icon noobserver icon="material-symbols:info-outline" width="16" height="16" aria-hidden="true"></iconify-icon>',
     className: "alert-note",
     label: "NOTE",
   },
   TIP: {
-    icon: '<iconify-icon icon="material-symbols:lightbulb-outline" width="16" height="16" aria-hidden="true"></iconify-icon>',
+    icon: '<iconify-icon noobserver icon="material-symbols:lightbulb-outline" width="16" height="16" aria-hidden="true"></iconify-icon>',
     className: "alert-tip",
     label: "TIP",
   },
   IMPORTANT: {
-    icon: '<iconify-icon icon="material-symbols:priority-high" width="16" height="16" aria-hidden="true"></iconify-icon>',
+    icon: '<iconify-icon noobserver icon="material-symbols:priority-high" width="16" height="16" aria-hidden="true"></iconify-icon>',
     className: "alert-important",
     label: "IMPORTANT",
   },
   WARNING: {
-    icon: '<iconify-icon icon="material-symbols:warning-outline" width="16" height="16" aria-hidden="true"></iconify-icon>',
+    icon: '<iconify-icon noobserver icon="material-symbols:warning-outline" width="16" height="16" aria-hidden="true"></iconify-icon>',
     className: "alert-warning",
     label: "WARNING",
   },
   CAUTION: {
-    icon: '<iconify-icon icon="material-symbols:error-outline" width="16" height="16" aria-hidden="true"></iconify-icon>',
+    icon: '<iconify-icon noobserver icon="material-symbols:error-outline" width="16" height="16" aria-hidden="true"></iconify-icon>',
     className: "alert-caution",
     label: "CAUTION",
   },

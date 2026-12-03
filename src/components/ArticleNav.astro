@@ -13,6 +13,7 @@ const { prevPost, nextPost } = Astro.props;
       <a href={`/article/${prevPost.id}`}>
         <div class="nav-label">
           <iconify-icon
+            noobserver
             icon="material-symbols:arrow-back"
             width="14"
             height="14"
@@ -30,6 +31,7 @@ const { prevPost, nextPost } = Astro.props;
         <div class="nav-label">
           次の記事
           <iconify-icon
+            noobserver
             icon="material-symbols:arrow-forward"
             width="14"
             height="14"
