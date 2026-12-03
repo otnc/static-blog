@@ -1,4 +1,5 @@
 ---
+import { Icon } from "astro-icon/components";
 import {
   SITE_TITLE,
   SITE_DESCRIPTION,
@@ -82,7 +83,9 @@ const pageTitle = title === SITE_TITLE ? title : `${title} | ${SITE_TITLE}`;
     />
 
     {/*
-      Iconify: IconifyPreload は iconify-icon の読み込みより前に置く。
+      Iconify: アイコンは基本的に astro-icon の <Icon> でビルド時に SVG にする。
+      <iconify-icon> を使うのは、スクリプトで差し替えるもの、Markdown のプラグインが出すもの、手元に無い simple-icons だけ。
+      IconifyPreload は iconify-icon の読み込みより前に置く。
       <iconify-icon> には必ず noobserver を付ける。付けないと画面外に出たアイコンの SVG が消えて幅が 0 になり、スクロールのたびに周りのレイアウトがずれる
       */}
     <script
@@ -117,12 +120,11 @@ const pageTitle = title === SITE_TITLE ? title : `${title} | ${SITE_TITLE}`;
         title="目次"
         aria-expanded="false"
       >
-        <iconify-icon
-          noobserver
-          icon="material-symbols:format-list-bulleted"
+        <Icon
+          name="material-symbols:format-list-bulleted"
           width="20"
           height="20"
-        ></iconify-icon>
+        />
       </button>
       <button
         class="action-btn"
@@ -130,12 +132,7 @@ const pageTitle = title === SITE_TITLE ? title : `${title} | ${SITE_TITLE}`;
         aria-label="ページトップへ"
         title="ページトップへ"
       >
-        <iconify-icon
-          noobserver
-          icon="material-symbols:arrow-upward"
-          width="20"
-          height="20"
-        ></iconify-icon>
+        <Icon name="material-symbols:arrow-upward" width="20" height="20" />
       </button>
       <button
         class="action-btn"
@@ -143,12 +140,7 @@ const pageTitle = title === SITE_TITLE ? title : `${title} | ${SITE_TITLE}`;
         aria-label="ページボトムへ"
         title="ページボトムへ"
       >
-        <iconify-icon
-          noobserver
-          icon="material-symbols:arrow-downward"
-          width="20"
-          height="20"
-        ></iconify-icon>
+        <Icon name="material-symbols:arrow-downward" width="20" height="20" />
       </button>
     </div>
 

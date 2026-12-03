@@ -1,4 +1,5 @@
 ---
+import { Icon } from "astro-icon/components";
 interface Props {
   tags: { name: string; count: number }[];
   /** 「すべて」チップに出す記事の総数 */
@@ -16,9 +17,8 @@ const { tags, total } = Astro.props;
       aria-expanded="false"
       aria-controls="tag-filter-panel"
     >
-      <iconify-icon
-        noobserver
-        icon="material-symbols:label-outline"
+      <Icon
+        name="material-symbols:label-outline"
         width="14"
         height="14"
         aria-hidden="true"
@@ -27,9 +27,8 @@ const { tags, total } = Astro.props;
       <span class="tag-filter-badge" id="tag-filter-badge">
         {tags.length}個
       </span>
-      <iconify-icon
-        noobserver
-        icon="material-symbols:keyboard-arrow-down"
+      <Icon
+        name="material-symbols:keyboard-arrow-down"
         width="16"
         height="16"
         class="tag-filter-arrow"
@@ -43,9 +42,8 @@ const { tags, total } = Astro.props;
           data-tag="all"
           aria-pressed="true"
         >
-          <iconify-icon
-            noobserver
-            icon="material-symbols:apps"
+          <Icon
+            name="material-symbols:apps"
             width="13"
             height="13"
             aria-hidden="true"

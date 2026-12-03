@@ -1,4 +1,5 @@
 ---
+import { Icon } from "astro-icon/components";
 import { SITE_TITLE } from "../consts";
 ---
 
@@ -10,23 +11,29 @@ import { SITE_TITLE } from "../consts";
     </a>
     <nav class="header-nav">
       <a href="/about">
-        <iconify-icon
-          noobserver
-          icon="material-symbols:person-outline"
+        <Icon
+          name="material-symbols:person-outline"
           width="16"
           height="16"
           aria-hidden="true"
-        ></iconify-icon>
+        />
         About
       </a>
       <button class="theme-toggle" id="theme-toggle" aria-label="テーマ切替">
-        <iconify-icon
-          noobserver
-          id="theme-icon"
-          icon="material-symbols:dark-mode-outline"
+        <Icon
+          name="material-symbols:dark-mode-outline"
+          class="theme-icon-dark"
           width="20"
           height="20"
-        ></iconify-icon>
+          aria-hidden="true"
+        />
+        <Icon
+          name="material-symbols:light-mode-outline"
+          class="theme-icon-light"
+          width="20"
+          height="20"
+          aria-hidden="true"
+        />
       </button>
     </nav>
   </div>
@@ -44,29 +51,11 @@ import { SITE_TITLE } from "../consts";
 
 <script>
   const toggle = document.getElementById("theme-toggle");
-  const icon = document.getElementById("theme-icon");
-
-  function updateIcon() {
-    const theme = document.documentElement.getAttribute("data-theme");
-    if (icon) {
-      icon.setAttribute(
-        "icon",
-        theme === "dark"
-          ? "material-symbols:light-mode-outline"
-          : "material-symbols:dark-mode-outline",
-      );
-    }
-  }
-
-  updateIcon();
 
   toggle?.addEventListener("click", () => {
     const current = document.documentElement.getAttribute("data-theme");
     const next = current === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
     localStorage.setItem("theme", next);
-    updateIcon();
   });
-
-  document.addEventListener("DOMContentLoaded", updateIcon);
 </script>

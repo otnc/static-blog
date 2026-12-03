@@ -1,4 +1,5 @@
 ---
+import { Icon } from "astro-icon/components";
 import {
   GITHUB_URL,
   TWITTER_HANDLE,
@@ -25,13 +26,12 @@ import {
 
   <div class="about-sidebar-links">
     <a href={PORTFOLIO_URL} target="_blank" rel="noopener noreferrer">
-      <iconify-icon
-        noobserver
-        icon="material-symbols:person-outline"
+      <Icon
+        name="material-symbols:person-outline"
         width="14"
         height="14"
         aria-hidden="true"
-      ></iconify-icon>
+      />
       ポートフォリオ
     </a>
     <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
@@ -69,26 +69,24 @@ import {
       Misskey
     </a>
     <a href="/rss.xml">
-      <iconify-icon
-        noobserver
-        icon="material-symbols:rss-feed"
+      <Icon
+        name="material-symbols:rss-feed"
         width="13"
         height="13"
         aria-hidden="true"
-      ></iconify-icon>
+      />
       RSS
     </a>
   </div>
 
   <div class="about-sidebar-section">
     <div class="about-sidebar-section-title">
-      <iconify-icon
-        noobserver
-        icon="material-symbols:info-outline"
+      <Icon
+        name="material-symbols:info-outline"
         width="13"
         height="13"
         aria-hidden="true"
-      ></iconify-icon>
+      />
       このブログについて
     </div>
     <p class="about-sidebar-section-body">

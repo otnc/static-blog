@@ -1,4 +1,5 @@
 ---
+import { Icon } from "astro-icon/components";
 import SiteLayout from "../layouts/SiteLayout.astro";
 ---
 
@@ -7,13 +8,12 @@ import SiteLayout from "../layouts/SiteLayout.astro";
     <h1>404</h1>
     <p>お探しのページは見つかりませんでした。</p>
     <a href="/">
-      <iconify-icon
-        noobserver
-        icon="material-symbols:home-outline"
+      <Icon
+        name="material-symbols:home-outline"
         width="18"
         height="18"
         aria-hidden="true"
-      ></iconify-icon>
+      />
       トップページに戻る
     </a>
   </div>

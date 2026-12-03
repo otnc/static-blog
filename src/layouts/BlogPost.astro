@@ -1,4 +1,5 @@
 ---
+import { Icon } from "astro-icon/components";
 import BaseLayout from "./BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -92,20 +93,18 @@ while ((headingMatch = headingRegex.exec(slotContent)) !== null) {
         <p class="article-description">{description}</p>
         <div class="article-meta">
           <span class="meta-item">
-            <iconify-icon
-              noobserver
-              icon="material-symbols:calendar-today-outline"
+            <Icon
+              name="material-symbols:calendar-today-outline"
               width="14"
               height="14"
               aria-hidden="true"
-            ></iconify-icon>
+            />
             <FormattedDate date={pubDate} />
           </span>
           {updatedDate && (
             <span class="meta-item">
-              <iconify-icon
-                noobserver
-                icon="material-symbols:update"
+              <Icon
+                name="material-symbols:update"
                 width="14"
                 height="14"
                 aria-hidden="true"
@@ -114,13 +113,12 @@ while ((headingMatch = headingRegex.exec(slotContent)) !== null) {
             </span>
           )}
           <span class="meta-item reading-time">
-            <iconify-icon
-              noobserver
-              icon="material-symbols:schedule-outline"
+            <Icon
+              name="material-symbols:schedule-outline"
               width="14"
               height="14"
               aria-hidden="true"
-            ></iconify-icon>
+            />
             約{readingTime}分
           </span>
         </div>

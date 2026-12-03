@@ -1,4 +1,5 @@
 ---
+import { Icon } from "astro-icon/components";
 import type { CollectionEntry } from "astro:content";
 import { getCollection } from "astro:content";
 import SiteLayout from "../layouts/SiteLayout.astro";
@@ -36,7 +37,9 @@ const tags = [...tagCounts.keys()]
 
 <SiteLayout title={SITE_TITLE} description={SITE_DESCRIPTION} sidebar>
   <PageSection>
-    <PageHeading icon="material-symbols:article-outline">記事一覧</PageHeading>
+    <PageHeading iconName="material-symbols:article-outline">
+      記事一覧
+    </PageHeading>
 
     <SearchBox />
     <TagFilter tags={tags} total={allPosts.length} />
@@ -67,13 +70,12 @@ const tags = [...tagCounts.keys()]
       id="no-results"
       style="display: none; text-align: center; color: var(--text-muted); padding: 2em;"
     >
-      <iconify-icon
-        noobserver
-        icon="material-symbols:search-off"
+      <Icon
+        name="material-symbols:search-off"
         width="24"
         height="24"
         aria-hidden="true"
-      ></iconify-icon>
+      />
       <br />
       検索結果がありません
     </p>

@@ -989,6 +989,11 @@ pre.mermaid {
   color: var(--accent);
   border-color: var(--accent);
 }
+/* 押すと切り替わる先のテーマのアイコンを出す */
+[data-theme="dark"] .theme-icon-dark,
+:root:not([data-theme="dark"]) .theme-icon-light {
+  display: none;
+}
 
 /* ===== Main content top spacing ===== */
 /* Give the first section inside <main> enough room below the banner */
@@ -1410,10 +1415,10 @@ main.container > section:first-child {
   flex-shrink: 0;
   pointer-events: none;
 }
-.toc-collapse-btn iconify-icon {
+.toc-collapse-btn svg {
   transition: transform 0.2s;
 }
-.toc--collapsed .toc-collapse-btn iconify-icon {
+.toc--collapsed .toc-collapse-btn svg {
   transform: rotate(180deg);
 }
 .toc-body {

@@ -1,4 +1,5 @@
 ---
+import { Icon } from "astro-icon/components";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import PageSection from "../components/PageSection.astro";
 import PageHeading from "../components/PageHeading.astro";
@@ -14,7 +15,7 @@ import {
 
 <SiteLayout title="About" description="私について">
   <PageSection>
-    <PageHeading icon="material-symbols:person-outline">About</PageHeading>
+    <PageHeading iconName="material-symbols:person-outline">About</PageHeading>
 
     <div style="display: flex; align-items: center; gap: 1.5em; margin-bottom: 2em;">
       <img
@@ -35,14 +36,13 @@ import {
       <ul>
         <li>
           <a href={PORTFOLIO_URL} target="_blank" rel="noopener noreferrer">
-            <iconify-icon
-              noobserver
-              icon="material-symbols:language"
+            <Icon
+              name="material-symbols:language"
               width="16"
               height="16"
               aria-hidden="true"
               style="vertical-align: middle; margin-right: 0.3em;"
-            ></iconify-icon>
+            />
             ポートフォリオ
           </a>
         </li>
