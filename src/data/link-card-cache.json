@@ -10,6 +10,13 @@
     "siteName": "www.amazon.co.jp",
     "fetchedAt": "2026-12-02T14:49:35.675Z"
   },
+  "https://blog.montblank.fun/blog/p2hacks_2025": {
+    "title": "リダイレクト中...",
+    "description": "",
+    "image": null,
+    "siteName": "blog.montblank.fun",
+    "fetchedAt": "2026-12-16T09:24:33.940Z"
+  },
   "https://blog.piapro.net/2026/05/mm2605181.html": {
     "title": "日本最大のすずらん群生地とコラボ！北海道平取町「すずらん観賞会2026×雪ミク」が5/23（土）より開催！ – 初音ミク公式ブログ",
     "description": "初音ミク公式ブログ - 皆さま、こんばんは！本日は雪ミクが応援する北海道のイベントのお知らせです！日本最大のすずらん群生地とコラボ！北海道平取町「すずらん観賞会2026×雪ミク」 北海道・平取町で、日本最大級の野生すずらん群生地を楽しめる「すずらん観賞会",
@@ -167,6 +174,13 @@
     "image": "https://repository-images.githubusercontent.com/1070569842/5f94dab8-a62f-487d-88d7-63284acc3610",
     "siteName": "GitHub",
     "fetchedAt": "2026-12-02T14:49:41.515Z"
+  },
+  "https://github.com/otnc/discord-mcp-cli": {
+    "title": "GitHub - otnc/discord-mcp-cli: Discord operations from the command line and MCP, with bot, webhook and OAuth2 auth.",
+    "description": "Discord operations from the command line and MCP, with bot, webhook and OAuth2 auth. - otnc/discord-mcp-cli",
+    "image": "https://opengraph.githubassets.com/8d899f68c0b4a94d4aeb359151885be493b35ad9c71fcccb850c29a62eda79c3/otnc/discord-mcp-cli",
+    "siteName": "GitHub",
+    "fetchedAt": "2026-12-16T13:55:56.100Z"
   },
   "https://github.com/otnc/dotclaude": {
     "title": "GitHub - otnc/dotclaude: My Claude files",
@@ -403,6 +417,13 @@
     "siteName": "NoShift.js",
     "fetchedAt": "2026-12-02T14:49:47.312Z"
   },
+  "https://note.com/tsubame_celeste/n/nff0bb84aa698": {
+    "title": "初めてのハッカソン ~デザイナーはアクセルにもブレーキにもなる。~｜tsubame",
+    "description": "この記事は「公立はこだて未来大学 Advent Calendar 2026 Part2」12月15日分の記事です。  \n\n\nFUN Advent Calendar 2026 Part2 | FUN Developers Hub\n\n\n公立はこだて未来大学 Advent Calendar 2026 Part2 情報や知見を共有し、有意義なキャンパスライフを\n\n\ndevhub.c.fun.ac.jp\n\n\n\n \n おはこんばんにちは。 P2HACKS2026終了から2日経ちましたが、昨日爆睡してようやく頭が回り始めてきたtsubameさんです。 改めて、P2HACKSに関わったすべて",
+    "image": "https://assets.st-note.com/production/uploads/images/350145208/rectangle_large_type_2_2ffce3c92117cee048949c4f1384af21.png?fit=bounds&quality=85&width=1280",
+    "siteName": "note（ノート）",
+    "fetchedAt": "2026-12-16T01:53:40.168Z"
+  },
   "https://opensource.guide/ja/how-to-contribute/": {
     "title": "オープンソースにコントリビュートする方法",
     "description": "オープンソースにコントリビュートしたいですか？このガイドではオープンソースへのコントリビュートの方法を、初めての人だけでなく熟練の方にも紹介します。",
@@ -445,6 +466,10 @@
     "siteName": "小樽潮風高校Project「第七回小樽まちめぐりスタンプラリー」開催！",
     "fetchedAt": "2026-12-02T14:49:47.908Z"
   },
+  "https://otoneko.cat/blog/p2hacks_2025": {
+    "failedAt": "2026-12-16T09:24:21.699Z",
+    "reason": "HTTP 404"
+  },
   "https://presentation.oto.im/": {
     "failedAt": "2026-12-02T14:49:47.318Z",
     "reason": "fetch failed"
@@ -483,6 +508,13 @@
     "image": "https://files.speakerdeck.com/presentations/ef6c6884f07d42219038397393cea061/slide_0.jpg?36490739",
     "siteName": "Speaker Deck",
     "fetchedAt": "2026-12-02T14:49:48.344Z"
+  },
+  "https://speakerdeck.com/yusukebe/aishi-dai-nouihadokohexing-ku-sono2": {
+    "title": "AI時代のUIはどこへ行く？その2！",
+    "description": "フロントエンド・PHPカンファレンス北海道2026\u2028June 6, 2026",
+    "image": "https://files.speakerdeck.com/presentations/261fd6bb9f5e4c97926a85e1b04920a9/slide_0.jpg?39628857",
+    "siteName": "Speaker Deck",
+    "fetchedAt": "2026-12-16T09:00:00.627Z"
   },
   "https://supurazako.com/posts/frontend-php-conference-hokkaido-2026-06-06/": {
     "title": "フロントエンド・PHPカンファレンス北海道2026 参加と登壇してきた - supurazakoの文字ログ",
