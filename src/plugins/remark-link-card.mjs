@@ -22,6 +22,7 @@ const FAILURE_RETRY_MS = 24 * 60 * 60 * 1000;
 
 const FETCH_TIMEOUT_MS = 10_000;
 const MAX_HEAD_BYTES = 512 * 1024;
+const MAX_META_REFRESH_HOPS = 3;
 const USER_AGENT =
   "Mozilla/5.0 (compatible; static-blog-link-card/1.0; +https://blog.montblank.fun)";
 // Cloudflare などが bot に返す確認ページ。成功として保存すると、カードのタイトルがこの文言になる
@@ -244,7 +245,7 @@ async function fetchNpmPackage(url) {
   };
 }
 
-async function fetchPageOgp(url) {
+async function fetchHead(url) {
   const res = await fetchWithRetry(url, {
     headers: {
       "User-Agent": USER_AGENT,
@@ -253,9 +254,32 @@ async function fetchPageOgp(url) {
     },
   });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return { $: cheerioLoad(await readHead(res)), pageUrl: res.url || url };
+}
 
-  const $ = cheerioLoad(await readHead(res));
-  const pageUrl = res.url || url;
+/** Returns the target of `<meta http-equiv="refresh" content="0;url=...">`, or null. */
+function metaRefreshTarget($, pageUrl) {
+  const content = $('meta[http-equiv="refresh" i]').attr("content");
+  const rawTarget = content?.match(/url\s*=\s*['"]?([^'"]+)/i)?.[1]?.trim();
+  if (!rawTarget) return null;
+  try {
+    const target = new URL(rawTarget, pageUrl).href;
+    return target === pageUrl ? null : target;
+  } catch {
+    return null;
+  }
+}
+
+async function fetchPageOgp(url) {
+  let { $, pageUrl } = await fetchHead(url);
+  // Pages like this site's /blog/{slug} redirect with a meta refresh instead of HTTP,
+  // so their own title is "リダイレクト中..." and the card needs the destination's
+  for (let hop = 0; hop < MAX_META_REFRESH_HOPS; hop++) {
+    const target = metaRefreshTarget($, pageUrl);
+    if (!target) break;
+    ({ $, pageUrl } = await fetchHead(target));
+  }
+
   const title =
     getMeta($, "og:title", "twitter:title") ??
     ($("title").first().text().trim() || url);
