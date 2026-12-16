@@ -71,22 +71,34 @@ const minLevel =
     }
   });
 
-  // Adjust TOC top to stay below the site banner
-  function adjustTocTop() {
+  // Keep the TOC below the site banner
+  // and ending above the page action buttons, which share the right edge
+  function adjustTocBounds() {
     const header = document.querySelector(".site-header") as HTMLElement | null;
     const banner = document.querySelector(".site-banner") as HTMLElement | null;
+    const pageActions = document.querySelector(".page-actions");
     if (!tocPanel || !header) return;
     const headerH = header.offsetHeight;
     const gap = 28;
     const bannerBottom = banner ? banner.getBoundingClientRect().bottom : 0;
-    tocPanel.style.top =
-      (bannerBottom > headerH ? bannerBottom + gap : headerH + gap) + "px";
+    const top = bannerBottom > headerH ? bannerBottom + gap : headerH + gap;
+    tocPanel.style.top = top + "px";
+
+    const actionsGap = 12;
+    const minHeight = 120;
+    const bottom = pageActions
+      ? pageActions.getBoundingClientRect().top - actionsGap
+      : window.innerHeight - gap;
+    tocPanel.style.maxHeight = Math.max(bottom - top, minHeight) + "px";
   }
-  adjustTocTop();
-  window.addEventListener("scroll", adjustTocTop, { passive: true });
+  adjustTocBounds();
+  window.addEventListener("scroll", adjustTocBounds, { passive: true });
+  window.addEventListener("resize", adjustTocBounds);
 
   // Mobile open/close via custom events
   window.addEventListener("toc:open", () => {
+    // The TOC toggle button may have been revealed after the first measurement
+    adjustTocBounds();
     tocPanel?.classList.add("toc--open");
   });
   window.addEventListener("toc:close", () => {
