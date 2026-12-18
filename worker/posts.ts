@@ -14,7 +14,7 @@ export type Post = {
 
 /** src/pages/posts.json.ts がビルド時に書き出す内容 */
 export type PostsData = {
-  site: { title: string; description: string; url: string };
+  site: { title: string; description: string; url: string; author: string };
   posts: Post[];
 };
 

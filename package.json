@@ -42,7 +42,7 @@
     "gray-matter": "^4.0.3",
     "he": "^2.0.0",
     "hono": "^4.13.23",
-    "hono-feed": "^1.2.0",
+    "hono-feed": "^1.3.1",
     "katex": "^0.19.1",
     "mermaid": "^12.4.0",
     "pdfjs-dist": "^6.5.438",
