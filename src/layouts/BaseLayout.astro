@@ -44,6 +44,24 @@ const pageTitle = title === SITE_TITLE ? title : `${title} | ${SITE_TITLE}`;
     <link rel="apple-touch-icon" href="/icon.png" />
 
     <link rel="canonical" href={canonicalURL} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${SITE_TITLE} (RSS)`}
+      href="/rss.xml"
+    />
+    <link
+      rel="alternate"
+      type="application/atom+xml"
+      title={`${SITE_TITLE} (Atom)`}
+      href="/atom.xml"
+    />
+    <link
+      rel="alternate"
+      type="application/feed+json"
+      title={`${SITE_TITLE} (JSON Feed)`}
+      href="/feed.json"
+    />
     {noindex && <meta name="robots" content="noindex,nofollow" />}
 
     <!-- Primary Meta Tags -->
