@@ -91,6 +91,34 @@ import {
         </li>
       </ul>
 
+      <h2>Feed</h2>
+      <p>更新は好きな形式で追えます。どれも同じ記事一覧を返します。</p>
+      <ul>
+        <li>
+          <a href="/feed">
+            <Icon
+              name="material-symbols:rss-feed"
+              width="16"
+              height="16"
+              aria-hidden="true"
+              style="vertical-align: middle; margin-right: 0.3em;"
+            />
+            Feed
+          </a>
+          (指定がなければ RSS。<code>?format=atom</code> や <code>Accept</code>
+          ヘッダーで形式を選べます)
+        </li>
+        <li>
+          <a href="/rss.xml">RSS 2.0</a>
+        </li>
+        <li>
+          <a href="/atom.xml">Atom 1.0</a>
+        </li>
+        <li>
+          <a href="/feed.json">JSON Feed 1.1</a>
+        </li>
+      </ul>
+
       <h2>このブログについて</h2>
       <p>
         Astro + MDX + JS Pluginsで構築された静的ブログです。GitHub
